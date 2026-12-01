@@ -1,0 +1,82 @@
+---
+import { actions } from 'astro:actions';
+import { Mail, MapPin, Phone } from '@lucide/astro';
+import ContactForm from '@/components/sections/ContactForm.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { actionErrorMessages } from '@/lib/action-errors';
+import { site } from '@/lib/site';
+
+// Rendered on request so a no-JavaScript submission can show its result.
+export const prerender = false;
+
+const result = Astro.getActionResult(actions.sendContactMessage);
+const errorSummary = actionErrorMessages(result?.error);
+const { address } = site.contact;
+const iconClass = 'mt-0.5 size-5 shrink-0 text-yellow-400';
+---
+
+<PageLayout
+  title="Contact"
+  heading="Get in touch."
+  lede="Questions about admissions, fees or hostels? Call, write or visit us in Kochgaon."
+  description={`Contact ${site.name}: phone, email, address and directions to the campus in Biswanath Chariali.`}
+  breadcrumbs={[{ label: 'Contact', href: '/contact' }]}
+>
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16">
+      <aside class="self-start rounded-panel bg-navy-950 p-8 text-white">
+        <h2 class="font-display text-title-sm font-bold">Admissions office</h2>
+        <ul class="mt-6 space-y-5 text-body-sm">
+          <li class="flex gap-3">
+            <Phone aria-hidden="true" class={iconClass} />
+            <span class="flex flex-col">
+              {site.contact.phones.map((p) => (
+                <a href={`tel:${p.tel}`} class="hover:text-yellow-400">
+                  {p.display}
+                </a>
+              ))}
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <Mail aria-hidden="true" class={iconClass} />
+            <a href={`mailto:${site.contact.email}`} class="break-all hover:text-yellow-400">
+              {site.contact.email}
+            </a>
+          </li>
+          <li class="flex gap-3">
+            <MapPin aria-hidden="true" class={iconClass} />
+            <address class="text-on-dark-muted not-italic">
+              {address.street}
+              <br />
+              {address.postOffice}, Dist: {address.district}
+              <br />
+              {address.region} {address.postalCode}
+            </address>
+          </li>
+        </ul>
+        <a
+          href={site.contact.mapsUrl}
+          target="_blank"
+          rel="noopener"
+          class="mt-6 inline-block font-display font-bold text-yellow-400 underline underline-offset-4"
+        >
+          Get directions
+        </a>
+      </aside>
+
+      <div class="rounded-panel bg-white p-6 sm:p-10">
+        <h2 class="mb-8 font-display text-title-md font-bold text-navy-950">Send us a message</h2>
+        <ContactForm sent={Boolean(result?.data)} errorSummary={errorSummary} />
+      </div>
+    </div>
+
+    <iframe
+      title={`Map showing ${site.name}`}
+      src={site.contact.mapsEmbedUrl}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="mt-10 aspect-video w-full rounded-panel border-0 bg-surface-sunken lg:aspect-[21/8]"
+    ></iframe>
+  </Section>
+</PageLayout>

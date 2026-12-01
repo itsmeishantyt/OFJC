@@ -22,14 +22,14 @@ const size = isHeader ? 56 : 84;
     loading={isHeader ? 'eager' : 'lazy'}
     class:list={['shrink-0 rounded-full', isHeader ? 'size-14' : 'size-21']}
   />
-  {
-    isHeader ? (
-      <span class="flex flex-col leading-tight">
-        <span class="font-display text-title-sm font-black text-white">{site.shortName}</span>
-        <span class="hidden text-caption text-on-dark-muted sm:block">{site.name}</span>
-      </span>
-    ) : (
-      <span class="max-w-44 font-display text-body-sm leading-snug font-bold text-white">{site.name}</span>
-    )
-  }
+  {isHeader ? (
+    <span class="flex flex-col leading-tight">
+      <span class="font-display text-title-sm font-black text-white">{site.shortName}</span>
+      <span class="hidden text-caption text-on-dark-muted sm:block">{site.name}</span>
+    </span>
+  ) : (
+    <span class="max-w-44 font-display text-body-sm leading-snug font-bold text-white">
+      {site.name}
+    </span>
+  )}
 </a>

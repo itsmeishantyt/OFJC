@@ -1,0 +1,49 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Prose from '@/components/ui/Prose.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { formatDate, isoDate } from '@/lib/format';
+
+export const getStaticPaths = (async () => {
+  const items = await getCollection('news');
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}) satisfies GetStaticPaths;
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const typeLabel = { news: 'News', event: 'Event', notice: 'Notice' }[item.data.type];
+---
+
+<PageLayout
+  title={item.data.title}
+  description={item.data.summary}
+  type="article"
+  breadcrumbs={[
+    { label: 'News', href: '/news' },
+    { label: item.data.title, href: `/news/${item.id}` },
+  ]}
+>
+  <div slot="hero" class="mt-6 flex flex-wrap items-center gap-3">
+    <Badge variant="pill">{typeLabel}</Badge>
+    <time datetime={isoDate(item.data.date)} class="text-body-sm text-on-dark-muted">
+      {formatDate(item.data.date)}
+    </time>
+  </div>
+  <Section tone="white">
+    <article>
+      <p class="max-w-3xl font-display text-title-sm font-bold text-navy-950">
+        {item.data.summary}
+      </p>
+      <Prose class="mt-8">
+        <Content />
+      </Prose>
+    </article>
+    <Button href="/news" variant="outline" class="mt-12">
+      All news
+    </Button>
+  </Section>
+</PageLayout>

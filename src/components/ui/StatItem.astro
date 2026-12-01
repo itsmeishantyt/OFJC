@@ -12,6 +12,7 @@ const { value, suffix, label, class: className } = Astro.props;
 <div class:list={['flex flex-col px-6 py-8 sm:px-8 sm:py-9', className]}>
   <dt class="order-2 mt-2 text-body-sm font-medium text-muted">{label}</dt>
   <dd class="order-1 font-display text-stat font-extrabold text-navy-950">
-    {value}<span class="text-yellow-400">{suffix}</span>
+    {value}
+    <span class="text-yellow-400">{suffix}</span>
   </dd>
 </div>

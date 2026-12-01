@@ -24,13 +24,23 @@ const { label, title, blurb, href, tone, class: className } = Astro.props;
   <p class="font-display text-micro font-black tracking-[0.2em] uppercase">{label}</p>
   <div>
     <h3 class="font-display text-display-md font-black font-width-normal">
-      <a href={href} class="after:absolute after:inset-0 after:rounded-panel focus-visible:outline-none">
+      <a
+        href={href}
+        class="after:absolute after:inset-0 after:rounded-panel focus-visible:outline-none"
+      >
         {title}
       </a>
     </h3>
     <p class="mt-5 max-w-xs text-body-sm font-medium">{blurb}</p>
-    <p class="mt-8 inline-flex items-center gap-1.5 font-display text-body-sm font-bold" aria-hidden="true">
-      Explore <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" stroke-width={2.25} />
+    <p
+      class="mt-8 inline-flex items-center gap-1.5 font-display text-body-sm font-bold"
+      aria-hidden="true"
+    >
+      Explore{' '}
+      <ArrowRight
+        class="size-4 transition-transform group-hover:translate-x-1"
+        stroke-width={2.25}
+      />
     </p>
   </div>
 </article>

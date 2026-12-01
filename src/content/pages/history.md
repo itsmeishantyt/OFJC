@@ -9,7 +9,7 @@ college. Seasoned, experienced academicians founded it and still run it.
 
 ## Our philosophy
 
-As *orient* stands for the east, the college works to give quality education in a holistic and
+As _orient_ stands for the east, the college works to give quality education in a holistic and
 balanced framework to the budding flowers of the Orient society. Alongside rational, liberal and
 progressive attitudes, we also nurture the region's old virtues: self-discipline, respect for
 elders and teachers, and harmonious co-existence with others.

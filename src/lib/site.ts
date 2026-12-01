@@ -48,16 +48,29 @@ export const site = {
       country: 'IN',
     },
     shortAddress: 'Kochgaon, Biswanath Chariali, Assam 784176',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Orient+Flower+Junior+College+Biswanath+Chariali',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Orient+Flower+Junior+College+Biswanath+Chariali',
     mapsEmbedUrl:
       'https://www.google.com/maps?q=Orient+Flower+Junior+College,+Kochgaon,+Biswanath+Chariali,+Assam+784176&output=embed',
   },
 
   social: [
-    { label: 'Facebook', short: 'f', href: 'https://www.facebook.com/Orient-Flower-Junior-College-1874586986135330' },
+    {
+      label: 'Facebook',
+      short: 'f',
+      href: 'https://www.facebook.com/Orient-Flower-Junior-College-1874586986135330',
+    },
     { label: 'Instagram', short: 'ig', href: 'https://instagram.com/orient_flower_junior_college' },
-    { label: 'YouTube', short: 'yt', href: 'https://www.youtube.com/channel/UCCJTVqjRweCBKWYq_EhW25A' },
-    { label: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/company/orient-flower-junior-college' },
+    {
+      label: 'YouTube',
+      short: 'yt',
+      href: 'https://www.youtube.com/channel/UCCJTVqjRweCBKWYq_EhW25A',
+    },
+    {
+      label: 'LinkedIn',
+      short: 'in',
+      href: 'https://www.linkedin.com/company/orient-flower-junior-college',
+    },
   ],
 
   legal: [
@@ -142,9 +155,12 @@ export const sectionNav: Record<string, NavItem[]> = {
   ],
 };
 
-export const downloads = [
-  { label: 'College admission form', href: '/downloads/College_Admisison_Form.pdf' },
-  { label: 'Admission fee details', href: '/downloads/OFJC_Admission_Fees_Details.pdf' },
-  { label: 'Hostel admission form', href: '/downloads/Hostel_Admisison_Form.pdf' },
-  { label: 'Hostel fee details', href: '/downloads/Hostel_Admission_Fees_Details.pdf' },
-];
+export const downloads = {
+  admissionForm: { label: 'College admission form', href: '/downloads/College_Admisison_Form.pdf' },
+  admissionFees: {
+    label: 'Admission fee details',
+    href: '/downloads/OFJC_Admission_Fees_Details.pdf',
+  },
+  hostelForm: { label: 'Hostel admission form', href: '/downloads/Hostel_Admisison_Form.pdf' },
+  hostelFees: { label: 'Hostel fee details', href: '/downloads/Hostel_Admission_Fees_Details.pdf' },
+} as const;

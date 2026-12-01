@@ -15,26 +15,22 @@ const { copy, items } = Astro.props;
 <section aria-labelledby="news-title" class="border-b border-line bg-white py-section">
   <div class="container-site">
     <SectionHeading id="news-title" title={copy.title}>
-      {
-        copy.primary && (
-          <Button slot="action" href={copy.primary.href} variant="outline" arrow>
-            {copy.primary.label}
-          </Button>
-        )
-      }
+      {copy.primary && (
+        <Button slot="action" href={copy.primary.href} variant="outline" arrow>
+          {copy.primary.label}
+        </Button>
+      )}
     </SectionHeading>
     <div class="mt-12 grid gap-5 md:grid-cols-3">
-      {
-        items.map((n) => (
-          <NewsCard
-            title={n.data.title}
-            summary={n.data.summary}
-            date={n.data.date}
-            href={`/news/${n.id}`}
-            featured={n.data.featured}
-          />
-        ))
-      }
+      {items.map((n) => (
+        <NewsCard
+          title={n.data.title}
+          summary={n.data.summary}
+          date={n.data.date}
+          href={`/news/${n.id}`}
+          featured={n.data.featured}
+        />
+      ))}
     </div>
   </div>
 </section>

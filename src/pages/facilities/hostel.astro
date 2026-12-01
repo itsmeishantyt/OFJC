@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import DownloadList from '@/components/ui/DownloadList.astro';
+import FaqList from '@/components/ui/FaqList.astro';
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import FeeTable from '@/components/ui/FeeTable.astro';
+import PhotoTile from '@/components/ui/PhotoTile.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { byOrder } from '@/lib/format';
+import { downloads, sectionNav } from '@/lib/site';
+
+const hostels = (await getCollection('facilities', (f) => f.id.endsWith('-hostel'))).sort(byOrder);
+const fee = await getEntry('fees', 'hostel');
+const faqs = (await getCollection('faqs', (f) => f.data.category === 'hostel')).sort(byOrder);
+const photos = (await getCollection('gallery', (g) => g.data.category === 'hostel')).sort(byOrder);
+---
+
+<PageLayout
+  title="Hostels"
+  heading="A secure home near campus."
+  lede="Separate hostels for girls and boys, with CCTV, guards and a resident warden."
+  description="Girls' and boys' hostels at Orient Flower Junior College: seats, security, fees and the hostel admission form."
+  breadcrumbs={[
+    { label: 'Facilities', href: '/facilities' },
+    { label: 'Hostels', href: '/facilities/hostel' },
+  ]}
+  sectionNav={{ label: 'Facilities', items: sectionNav.facilities }}
+>
+  <Section>
+    <div class="grid gap-4 md:grid-cols-2">
+      {hostels.map((h, i) => (
+        <FeatureCard
+          title={h.data.title}
+          body={[h.data.summary, ...h.data.details].join(' ')}
+          icon="shield"
+          tone={i === 0 ? 'navy' : 'yellow'}
+          headingLevel="h2"
+        />
+      ))}
+    </div>
+    <div class="mt-4 grid grid-cols-2 gap-4">
+      {photos.map((p) => (
+        <PhotoTile
+          image={p.data.image}
+          alt={p.data.alt}
+          caption={p.data.title}
+          class="aspect-4/5 sm:aspect-video"
+          sizes="(min-width: 768px) 600px, 50vw"
+        />
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="white" labelledby="hostel-fees-title">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHeading id="hostel-fees-title" eyebrow="Fees" title="Hostel fees" />
+        <div class="mt-8">{fee && <FeeTable fee={fee} />}</div>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Apply" title="Book a seat" />
+        <p class="mt-6 text-body text-muted">
+          Tick the hostel option on the online application, or fill in the hostel admission form and
+          bring it to the office.
+        </p>
+        <DownloadList
+          items={[downloads.hostelForm, downloads.hostelFees]}
+          class="mt-6 sm:grid-cols-1"
+        />
+        <div class="mt-10">
+          <FaqList items={faqs} />
+        </div>
+      </div>
+    </div>
+  </Section>
+</PageLayout>

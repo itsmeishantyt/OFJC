@@ -14,11 +14,9 @@ const dividers = (i: number) => [
 <div class="relative z-10 -mt-13">
   <div class="container-site">
     <dl class="grid grid-cols-2 overflow-hidden rounded-card bg-white shadow-float lg:grid-cols-4">
-      {
-        site.stats.map((s, i) => (
-          <StatItem value={s.value} suffix={s.suffix} label={s.label} class:list={dividers(i)} />
-        ))
-      }
+      {site.stats.map((s, i) => (
+        <StatItem value={s.value} suffix={s.suffix} label={s.label} class:list={dividers(i)} />
+      ))}
     </dl>
   </div>
 </div>

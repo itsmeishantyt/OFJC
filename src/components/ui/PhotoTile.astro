@@ -38,33 +38,29 @@ const {
     className,
   ]}
 >
-  {
-    image ? (
-      <Image
-        src={image}
-        alt={alt}
-        widths={[400, 800, image.width].filter((w) => w <= image.width)}
-        sizes={sizes}
-        loading={loading}
-        class:list={[
-          'absolute inset-0 -z-10 size-full object-cover',
-          { top: 'object-top', center: 'object-center', bottom: 'object-bottom' }[position],
-        ]}
-      />
-    ) : (
-      <span class="sr-only">{alt}</span>
-    )
-  }
-  {
-    caption && (
-      <figcaption
-        class:list={[
-          'absolute inset-x-0 bottom-0 p-5 text-body-sm font-semibold',
-          image && 'bg-linear-to-t from-navy-950/80 to-transparent pt-12',
-        ]}
-      >
-        {caption}
-      </figcaption>
-    )
-  }
+  {image ? (
+    <Image
+      src={image}
+      alt={alt}
+      widths={[400, 800, image.width].filter((w) => w <= image.width)}
+      sizes={sizes}
+      loading={loading}
+      class:list={[
+        'absolute inset-0 -z-10 size-full object-cover',
+        { top: 'object-top', center: 'object-center', bottom: 'object-bottom' }[position],
+      ]}
+    />
+  ) : (
+    <span class="sr-only">{alt}</span>
+  )}
+  {caption && (
+    <figcaption
+      class:list={[
+        'absolute inset-x-0 bottom-0 p-5 text-body-sm font-semibold',
+        image && 'bg-linear-to-t from-navy-950/80 to-transparent pt-12',
+      ]}
+    >
+      {caption}
+    </figcaption>
+  )}
 </figure>

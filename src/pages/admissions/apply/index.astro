@@ -1,0 +1,72 @@
+---
+import { actions } from 'astro:actions';
+import ApplicationForm from '@/components/sections/ApplicationForm.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { actionErrorMessages } from '@/lib/action-errors';
+import { ADMISSION_SESSION, downloads, sectionNav, site } from '@/lib/site';
+import { getElectiveOptions } from '@/lib/subjects';
+
+// Rendered on request so a no-JavaScript submission can show its result.
+export const prerender = false;
+
+const result = Astro.getActionResult(actions.submitApplication);
+if (result?.data) {
+  return Astro.redirect(
+    `/admissions/apply/success?ref=${encodeURIComponent(result.data.reference)}`,
+    303,
+  );
+}
+
+const errorSummary = actionErrorMessages(result?.error);
+
+const electiveOptions = await getElectiveOptions();
+---
+
+<PageLayout
+  title="Apply online"
+  heading={`Apply for ${ADMISSION_SESSION}`}
+  lede="Six short steps, about ten minutes. Keep your Class X mark sheet and admit card at hand."
+  description={`Apply online for admission to ${site.name} for the ${ADMISSION_SESSION} session.`}
+  breadcrumbs={[
+    { label: 'Admissions', href: '/admissions' },
+    { label: 'Apply online', href: '/admissions/apply' },
+  ]}
+  sectionNav={{ label: 'Admissions', items: sectionNav.admissions }}
+>
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1fr_18rem] lg:gap-16">
+      <div class="rounded-panel bg-white p-6 sm:p-10">
+        <ApplicationForm electiveOptions={electiveOptions} errorSummary={errorSummary} />
+      </div>
+      <aside class="space-y-4 self-start text-body-sm lg:sticky lg:top-8">
+        <div class="rounded-card bg-navy-950 p-6 text-white">
+          <h2 class="font-display text-body font-bold text-yellow-400">Need help?</h2>
+          <p class="mt-2 text-on-dark-muted">Call the admissions office:</p>
+          <p class="mt-1">
+            <a
+              href={`tel:${site.contact.phones[0].tel}`}
+              class="font-semibold hover:text-yellow-400"
+            >
+              {site.contact.phones[0].display}
+            </a>
+          </p>
+        </div>
+        <div class="rounded-card border border-line bg-white p-6">
+          <h2 class="font-display text-body font-bold text-navy-950">Prefer paper?</h2>
+          <p class="mt-2 text-muted">
+            Download the{' '}
+            <a
+              href={downloads.admissionForm.href}
+              download
+              class="font-semibold text-navy-950 underline decoration-yellow-400 decoration-2 underline-offset-4"
+            >
+              admission form (PDF)
+            </a>
+            and bring it to the college office.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </Section>
+</PageLayout>

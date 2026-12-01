@@ -21,20 +21,29 @@ const { copy } = Astro.props;
 >
   <div class="container-site grid items-center gap-16 lg:grid-cols-2 lg:gap-19">
     <div>
-      {copy.eyebrow && <Eyebrow tone="yellow" dot>{copy.eyebrow}</Eyebrow>}
-      <h1 id="hero-title" class="mt-5 font-display text-display-xl font-black text-white font-width-semi">
+      {copy.eyebrow && (
+        <Eyebrow tone="yellow" dot>
+          {copy.eyebrow}
+        </Eyebrow>
+      )}
+      <h1
+        id="hero-title"
+        class="mt-5 font-display text-display-xl font-black text-white font-width-semi"
+      >
         {copy.title} <span class="text-yellow-400">{copy.accent}</span>
       </h1>
       {copy.body && <p class="mt-10 max-w-xl text-body-lg text-on-dark-muted">{copy.body}</p>}
       <div class="mt-10 flex flex-wrap gap-3.5">
-        {copy.primary && <Button href={copy.primary.href} size="lg" arrow>{copy.primary.label}</Button>}
-        {
-          copy.secondary && (
-            <Button href={copy.secondary.href} size="lg" variant="ghost-dark">
-              {copy.secondary.label}
-            </Button>
-          )
-        }
+        {copy.primary && (
+          <Button href={copy.primary.href} size="lg" arrow>
+            {copy.primary.label}
+          </Button>
+        )}
+        {copy.secondary && (
+          <Button href={copy.secondary.href} size="lg" variant="ghost-dark">
+            {copy.secondary.label}
+          </Button>
+        )}
       </div>
     </div>
 
@@ -45,13 +54,22 @@ const { copy } = Astro.props;
       <Badge variant="pill" class="absolute -top-4 right-5 shadow-pop">
         Admissions open · {ADMISSION_SESSION}
       </Badge>
-      <div
-        class="absolute -bottom-8 -left-5 flex items-center gap-4 rounded-card bg-white py-4 pr-5 pl-5 shadow-pop sm:pr-6"
-      >
-        <Image src={emblem} alt="" width={56} height={56} densities={[1, 2]} class="size-14 rounded-full" />
+      <div class="absolute -bottom-8 -left-5 flex items-center gap-4 rounded-card bg-white py-4 pr-5 pl-5 shadow-pop sm:pr-6">
+        <Image
+          src={emblem}
+          alt=""
+          width={56}
+          height={56}
+          densities={[1, 2]}
+          class="size-14 rounded-full"
+        />
         <p class="leading-tight">
-          <span class="block font-display text-title-sm font-bold text-navy-950">Estd. {site.established}</span>
-          <span class="text-caption font-medium text-muted">{site.contact.address.locality}, {site.contact.address.region}</span>
+          <span class="block font-display text-title-sm font-bold text-navy-950">
+            Estd. {site.established}
+          </span>
+          <span class="text-caption font-medium text-muted">
+            {site.contact.address.locality}, {site.contact.address.region}
+          </span>
         </p>
       </div>
     </div>

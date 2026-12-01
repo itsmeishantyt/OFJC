@@ -1,0 +1,50 @@
+---
+import Avatar from '@/components/ui/Avatar.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getDepartmentsWithFaculty } from '@/lib/faculty';
+import { sectionNav } from '@/lib/site';
+
+const groups = await getDepartmentsWithFaculty();
+const programTitle: Record<string, string> = {
+  arts: 'Arts',
+  science: 'Science',
+  commerce: 'Commerce',
+};
+---
+
+<PageLayout
+  title="Departments"
+  heading={`${groups.length} departments, one standard.`}
+  lede="Each department is led by a teacher with a postgraduate degree in the subject."
+  description="Academic departments at Orient Flower Junior College, the streams they serve and their faculty."
+  breadcrumbs={[
+    { label: 'Academics', href: '/academics' },
+    { label: 'Departments', href: '/academics/departments' },
+  ]}
+  sectionNav={{ label: 'Academics', items: sectionNav.academics }}
+>
+  <Section>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {groups.map(({ department, faculty }) => (
+        <article class="flex flex-col rounded-card border border-line bg-white p-6">
+          <h2 class="font-display text-title-sm font-bold text-navy-950">{department.data.name}</h2>
+          <p class="mt-2 text-caption font-semibold text-red-700">
+            {department.data.programs.map((p) => programTitle[p.id] ?? p.id).join(' · ')}
+          </p>
+          <ul class="mt-5 space-y-3">
+            {faculty.map((f) => (
+              <li class="flex items-center gap-3">
+                <Avatar name={f.data.name} photo={f.data.photo} size="md" />
+                <span class="text-body-sm">
+                  <span class="block font-semibold text-navy-950">{f.data.name}</span>
+                  <span class="text-muted">{f.data.qualifications}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

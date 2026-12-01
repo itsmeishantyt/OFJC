@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import PhotoTile from '@/components/ui/PhotoTile.astro';
+import Prose from '@/components/ui/Prose.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/content';
+import { byOrder } from '@/lib/format';
+import { sectionNav } from '@/lib/site';
+
+const page = await getPage('student-life');
+const photos = (
+  await getCollection(
+    'gallery',
+    (g) => ['events', 'tours'].includes(g.data.category) && Boolean(g.data.image),
+  )
+)
+  .sort(byOrder)
+  .slice(0, 6);
+
+const more = [
+  {
+    title: 'Wellness',
+    body: 'Counselling, life skills and expert guidance.',
+    href: '/student-life/wellness',
+    tone: 'navy',
+  },
+  {
+    title: 'Mentors',
+    body: 'Guest lectures from academicians and professionals worldwide.',
+    href: '/student-life/mentors',
+    tone: 'royal',
+  },
+  {
+    title: 'The Orient',
+    body: 'Our college magazine, published since 2009-10.',
+    href: '/student-life/magazine',
+    tone: 'yellow',
+  },
+  {
+    title: 'The Orient Award',
+    body: 'Honouring distinguished service to society.',
+    href: '/student-life/orient-award',
+    tone: 'red',
+  },
+] as const;
+---
+
+<PageLayout
+  title={page.title}
+  heading="Beyond the classroom."
+  lede="Sports, cultural events, educational tours and a college magazine, alongside a demanding H.S. calendar."
+  description={page.description}
+  breadcrumbs={[{ label: 'Student Life', href: '/student-life' }]}
+  sectionNav={{ label: 'Student life', items: sectionNav.studentLife }}
+>
+  <Section>
+    <div class="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <Prose>
+        <page.Content />
+      </Prose>
+      <div class="grid grid-cols-2 gap-4 self-start">
+        {photos.map((p, i) => (
+          <PhotoTile
+            image={p.data.image}
+            alt={p.data.alt}
+            caption={p.data.title}
+            class:list={['aspect-square', i === 0 && 'col-span-2 aspect-video']}
+            sizes="(min-width: 1024px) 300px, 50vw"
+          />
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="white" labelledby="more-title">
+    <SectionHeading id="more-title" title="More student life" />
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {more.map((m) => (
+        <a href={m.href} class="group block rounded-card focus-visible:outline-3">
+          <FeatureCard
+            title={m.title}
+            body={m.body}
+            tone={m.tone}
+            class="h-full transition-transform group-hover:-translate-y-1"
+          />
+        </a>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

@@ -18,32 +18,46 @@ const phone = site.contact.phones[0];
     <div class="grid overflow-hidden rounded-panel lg:grid-cols-2">
       <div class="bg-yellow-400 p-8 sm:p-14">
         {copy.eyebrow && <Badge variant="label">{copy.eyebrow}</Badge>}
-        <h2 id="cta-title" class="mt-6 max-w-md font-display text-display-lg font-black text-navy-950">
+        <h2
+          id="cta-title"
+          class="mt-6 max-w-md font-display text-display-lg font-black text-navy-950"
+        >
           {copy.title}
         </h2>
         <div class="mt-9 flex flex-wrap gap-3.5">
-          {copy.primary && <Button href={copy.primary.href} variant="dark" class="h-14">{copy.primary.label}</Button>}
-          {
-            copy.secondary && (
-              <Button href={copy.secondary.href} variant="outline" class="h-14">
-                {copy.secondary.label}
-              </Button>
-            )
-          }
+          {copy.primary && (
+            <Button href={copy.primary.href} variant="dark" class="h-14">
+              {copy.primary.label}
+            </Button>
+          )}
+          {copy.secondary && (
+            <Button href={copy.secondary.href} variant="outline" class="h-14">
+              {copy.secondary.label}
+            </Button>
+          )}
         </div>
       </div>
 
       <div class="flex flex-col justify-center gap-9 bg-navy-950 p-8 text-white sm:p-14">
         <div>
-          <Eyebrow tone="yellow" class="text-micro">Open house</Eyebrow>
+          <Eyebrow tone="yellow" class="text-micro">
+            Open house
+          </Eyebrow>
           <p class="mt-2 font-display text-title-md font-bold">
-            {site.openHouse.day}<br />{site.openHouse.hours}
+            {site.openHouse.day}
+            <br />
+            {site.openHouse.hours}
           </p>
         </div>
         <div>
-          <Eyebrow tone="yellow" class="text-micro">Admissions office</Eyebrow>
+          <Eyebrow tone="yellow" class="text-micro">
+            Admissions office
+          </Eyebrow>
           <p class="mt-2 text-body-sm text-on-dark-muted">
-            <a href={`tel:${phone.tel}`} class="hover:text-white">{phone.display}</a><br />
+            <a href={`tel:${phone.tel}`} class="hover:text-white">
+              {phone.display}
+            </a>
+            <br />
             {site.contact.shortAddress}
           </p>
         </div>

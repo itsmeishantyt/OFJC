@@ -20,9 +20,13 @@ const { title, summary, date, href, featured = false, headingLevel: H = 'h3' } =
     featured ? 'bg-yellow-400 text-navy-950' : 'bg-surface-sunken text-navy-950 hover:bg-line',
   ]}
 >
-  <Badge as="time" datetime={isoDate(date)} class="self-start">{formatDate(date)}</Badge>
+  <Badge as="time" datetime={isoDate(date)} class="self-start">
+    {formatDate(date)}
+  </Badge>
   <H class="mt-5 font-display text-title-md font-bold">
-    <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">{title}</a>
+    <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">
+      {title}
+    </a>
   </H>
   <p class:list={['mt-3 text-body-sm', featured ? 'text-navy-950' : 'text-muted']}>{summary}</p>
 </article>

@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import AdmissionsCta from '@/components/sections/AdmissionsCta.astro';
+import Button from '@/components/ui/Button.astro';
+import DownloadList from '@/components/ui/DownloadList.astro';
+import FaqList from '@/components/ui/FaqList.astro';
+import FeeTable from '@/components/ui/FeeTable.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import SubjectList from '@/components/ui/SubjectList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getSection } from '@/lib/content';
+import { byOrder } from '@/lib/format';
+import { ADMISSION_SESSION, downloads, sectionNav } from '@/lib/site';
+
+const [steps, dates, fees, faqs, programs] = await Promise.all([
+  getCollection('admissionSteps'),
+  getCollection('importantDates'),
+  getCollection('fees'),
+  getCollection('faqs'),
+  getCollection('programs', (p) => p.data.board === 'AHSEC'),
+]);
+const documents = await getSection('admission-documents');
+const eligibility = await getSection('admission-eligibility');
+const cta = await getSection('cta');
+---
+
+<PageLayout
+  title="Admissions"
+  heading={`Admissions ${ADMISSION_SESSION}`}
+  eyebrow="Admissions open"
+  lede="How to apply, what to bring, what it costs and when to pay."
+  description="Admission to Orient Flower Junior College: process, eligibility, subjects, documents, fees, important dates and FAQs."
+  breadcrumbs={[{ label: 'Admissions', href: '/admissions' }]}
+  sectionNav={{ label: 'Admissions', items: sectionNav.admissions }}
+>
+  <Button slot="hero" href="/admissions/apply" size="lg" arrow class="mt-10">
+    Apply online
+  </Button>
+
+  <!-- Process -->
+  <Section labelledby="process-title">
+    <SectionHeading id="process-title" eyebrow="Process" title="Four steps to a seat." />
+    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.sort(byOrder).map((s, i) => (
+        <li class="rounded-card border border-line bg-white p-6">
+          <span aria-hidden="true" class="font-display text-display-md font-black text-yellow-400">
+            {i + 1}
+          </span>
+          <h3 class="mt-3 font-display text-body font-bold text-navy-950">{s.data.title}</h3>
+          <p class="mt-2 text-body-sm text-muted">{s.data.body}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <!-- Eligibility & subjects -->
+  <Section tone="white" labelledby="eligibility-title">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <div>
+        <SectionHeading id="eligibility-title" eyebrow="Eligibility" title={eligibility.title} />
+        <p class="mt-6 text-body text-muted">{eligibility.body}</p>
+      </div>
+      <div class="grid gap-4">
+        {programs.sort(byOrder).map((p) => (
+          <a
+            href={`/academics/${p.id}`}
+            class="block rounded-card border border-line p-6 transition-colors hover:border-navy-950"
+          >
+            <h3 class="font-display text-title-sm font-bold text-navy-950">{p.data.title}</h3>
+            <p class="mt-2 text-body-sm text-muted">{p.data.subjectRule}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Documents & dates -->
+  <Section labelledby="documents-title">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <SectionHeading id="documents-title" eyebrow="Documents" title={documents.title} />
+        <div class="mt-8">
+          <SubjectList title={documents.body ?? ''} subjects={documents.notes} tone="navy" />
+        </div>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Calendar" title="Important dates" />
+        <dl class="mt-8 divide-y divide-line rounded-card border border-line bg-white px-6">
+          {dates.sort(byOrder).map((d) => (
+            <div class="flex flex-wrap justify-between gap-4 py-4">
+              <dt class="font-semibold text-navy-950">{d.data.label}</dt>
+              <dd class="text-muted">{d.data.date}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Fees -->
+  <Section tone="white" id="fees" labelledby="fees-title">
+    <SectionHeading id="fees-title" eyebrow="Fees" title="What it costs" />
+    <div class="mt-12 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+      {fees.sort(byOrder).map((fee) => (
+        <FeeTable fee={fee} />
+      ))}
+    </div>
+    <h3 class="mt-14 font-display text-title-sm font-bold text-navy-950">Downloads</h3>
+    <DownloadList items={Object.values(downloads)} class="mt-5" />
+  </Section>
+
+  <!-- FAQs -->
+  <Section id="faqs" labelledby="faq-title">
+    <SectionHeading id="faq-title" eyebrow="FAQs" title="Questions families ask" />
+    <div class="mt-12">
+      <FaqList items={faqs.sort(byOrder)} />
+    </div>
+  </Section>
+
+  <AdmissionsCta copy={cta} />
+</PageLayout>

@@ -1,0 +1,32 @@
+---
+interface Props {
+  title: string;
+  subjects: string[];
+  note?: string;
+  tone?: 'navy' | 'white';
+}
+
+const { title, subjects, note, tone = 'white' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'rounded-card p-6',
+    tone === 'navy' ? 'bg-navy-950 text-white' : 'border border-line bg-white text-navy-950',
+  ]}
+>
+  <h3 class="font-display text-body font-bold">{title}</h3>
+  {note && (
+    <p class:list={['mt-1 text-caption', tone === 'navy' ? 'text-on-dark-muted' : 'text-muted']}>
+      {note}
+    </p>
+  )}
+  <ul class="mt-4 space-y-2 text-body-sm">
+    {subjects.map((s) => (
+      <li class="flex gap-3">
+        <span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-yellow-400" />
+        {s}
+      </li>
+    ))}
+  </ul>
+</div>

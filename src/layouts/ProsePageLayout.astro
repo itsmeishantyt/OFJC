@@ -1,0 +1,39 @@
+---
+/** A page whose body is one Markdown entry from src/content/pages. */
+import Prose from '@/components/ui/Prose.astro';
+import Section from '@/components/ui/Section.astro';
+import { getPage } from '@/lib/content';
+import { formatDate, isoDate } from '@/lib/format';
+import type { NavItem } from '@/lib/site';
+import PageLayout from './PageLayout.astro';
+
+interface Props {
+  /** Entry id in src/content/pages. */
+  page: string;
+  /** Breadcrumb trail before this page (this page is appended). */
+  parents?: NavItem[];
+  sectionNav?: { label: string; items: NavItem[] };
+}
+
+const { page: id, parents = [], sectionNav } = Astro.props;
+const page = await getPage(id);
+---
+
+<PageLayout
+  title={page.title}
+  description={page.description}
+  breadcrumbs={[...parents, { label: page.title, href: Astro.url.pathname }]}
+  sectionNav={sectionNav}
+>
+  <Section>
+    {page.updated && (
+      <p class="mb-8 text-caption text-muted">
+        Last updated <time datetime={isoDate(page.updated)}>{formatDate(page.updated)}</time>
+      </p>
+    )}
+    <Prose>
+      <page.Content />
+    </Prose>
+    <slot />
+  </Section>
+</PageLayout>

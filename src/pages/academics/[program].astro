@@ -1,0 +1,118 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import AdmissionsCta from '@/components/sections/AdmissionsCta.astro';
+import Button from '@/components/ui/Button.astro';
+import PersonCard from '@/components/ui/PersonCard.astro';
+import Prose from '@/components/ui/Prose.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import SubjectList from '@/components/ui/SubjectList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getSection } from '@/lib/content';
+import { byOrder } from '@/lib/format';
+import { downloads, sectionNav } from '@/lib/site';
+
+export const getStaticPaths = (async () => {
+  const programs = await getCollection('programs');
+  return programs.map((program) => ({ params: { program: program.id }, props: { program } }));
+}) satisfies GetStaticPaths;
+
+const { program } = Astro.props;
+const { Content } = await render(program);
+const d = program.data;
+
+const departmentIds = (await getCollection('departments'))
+  .filter((dep) => dep.data.programs.some((p) => p.id === program.id))
+  .map((dep) => dep.id);
+const teachers = (await getCollection('faculty'))
+  .filter((f) => departmentIds.includes(f.data.department.id))
+  .sort(byOrder);
+const cta = await getSection('cta');
+const facts = [
+  { label: 'Classes', value: d.classes },
+  { label: 'Board', value: d.board },
+  { label: 'Subjects', value: d.board === 'AHSEC' ? '6 in total' : 'As per SEBA' },
+];
+---
+
+<PageLayout
+  title={`${d.title} stream`}
+  heading={d.title}
+  eyebrow={`${d.cardLabel} · ${d.board}`}
+  lede={d.cardBlurb}
+  description={d.description}
+  breadcrumbs={[
+    { label: 'Academics', href: '/academics' },
+    { label: d.title, href: `/academics/${program.id}` },
+  ]}
+  sectionNav={{ label: 'Academics', items: sectionNav.academics }}
+>
+  <Section>
+    <div class="grid gap-14 lg:grid-cols-[1fr_20rem] lg:gap-20">
+      <div>
+        <Prose>
+          <Content />
+        </Prose>
+        {d.subjectRule && (
+          <p class="mt-10 max-w-3xl rounded-card bg-yellow-400 p-6 font-semibold text-navy-950">
+            {d.subjectRule}
+          </p>
+        )}
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          <SubjectList title="Compulsory" subjects={d.compulsory} tone="navy" />
+          <SubjectList title="Electives" subjects={d.electives} note="Taught in college" />
+          {d.optionalNoClasses.length > 0 && (
+            <SubjectList
+              title="Optional, no classes in college"
+              subjects={d.optionalNoClasses}
+              note="You may choose these, but prepare for them on your own."
+            />
+          )}
+        </div>
+      </div>
+
+      <aside class="self-start rounded-card border border-line bg-white p-6 lg:sticky lg:top-8">
+        <h2 class="font-display text-title-sm font-bold text-navy-950">At a glance</h2>
+        <dl class="mt-5 divide-y divide-line text-body-sm">
+          {facts.map((f) => (
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-muted">{f.label}</dt>
+              <dd class="text-right font-semibold text-navy-950">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button href="/admissions/apply" class="mt-6 w-full" arrow>
+          Apply now
+        </Button>
+        <a
+          href={downloads.admissionFees.href}
+          download
+          class="mt-4 block text-center text-body-sm font-semibold text-navy-950 underline decoration-yellow-400 decoration-2 underline-offset-4"
+        >
+          {downloads.admissionFees.label} (PDF)
+        </a>
+      </aside>
+    </div>
+  </Section>
+
+  {teachers.length > 0 && (
+    <Section tone="white" labelledby="teachers-title">
+      <SectionHeading id="teachers-title" eyebrow="Faculty" title={`Who teaches ${d.title}`} />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {teachers.map((t) => (
+          <PersonCard
+            name={t.data.name}
+            photo={t.data.photo}
+            role={t.data.role}
+            lines={[t.data.qualifications]}
+          />
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <div class="pt-section">
+    <AdmissionsCta copy={cta} />
+  </div>
+</PageLayout>

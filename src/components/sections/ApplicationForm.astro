@@ -1,0 +1,482 @@
+---
+/**
+ * Multi-step admission form. Works without JavaScript (all steps stacked, plain
+ * POST to the Astro Action); with JavaScript it becomes a stepped form with
+ * per-step validation using the same Zod schema as the server.
+ */
+import { actions } from 'astro:actions';
+import Button from '@/components/ui/Button.astro';
+import ChoiceGroup from '@/components/ui/ChoiceGroup.astro';
+import FormField from '@/components/ui/FormField.astro';
+import {
+  APPLICATION_STEPS,
+  BOARDS,
+  CASTES,
+  DIVISIONS,
+  ELECTIVE_COUNT,
+  MIL_OPTIONS,
+} from '@/lib/schemas/application';
+import { ADMISSION_SESSION } from '@/lib/site';
+import type { Stream } from '@/lib/subjects';
+
+interface Props {
+  electiveOptions: Record<Stream, string[]>;
+  /** Server errors from a no-JS submission. */
+  errorSummary?: string[];
+}
+
+const { electiveOptions, errorSummary = [] } = Astro.props;
+
+const labelled = (values: readonly string[], labels: Record<string, string>) =>
+  values.map((value) => ({ value, label: labels[value] ?? value }));
+
+const casteLabels = {
+  general: 'General',
+  obc: 'OBC / MOBC',
+  sc: 'SC',
+  'st-plains': 'ST (Plains)',
+  'st-hills': 'ST (Hills)',
+  other: 'Other',
+};
+const boardLabels = { seba: 'SEBA', cbse: 'CBSE', other: 'Other board' };
+const divisionLabels = { first: 'First', second: 'Second', third: 'Third' };
+const streamLabels: Record<Stream, string> = {
+  arts: 'Arts',
+  science: 'Science',
+  commerce: 'Commerce',
+};
+const year = new Date().getFullYear();
+const step = (id: (typeof APPLICATION_STEPS)[number]['id']) =>
+  APPLICATION_STEPS.findIndex((s) => s.id === id);
+---
+
+<form
+  method="POST"
+  action={actions.submitApplication}
+  enctype="multipart/form-data"
+  novalidate
+  class="application-form"
+  data-application-form
+>
+  <!-- Progress -->
+  <ol
+    class="mb-10 hidden gap-2 sm:grid-cols-6 [.js_&]:grid"
+    aria-label="Application progress"
+    data-progress
+  >
+    {APPLICATION_STEPS.map((s, i) => (
+      <li
+        data-progress-item={i}
+        aria-current={i === 0 ? 'step' : undefined}
+        class="group flex items-center gap-3 border-t-4 border-line pt-3 text-caption font-semibold text-muted data-[done]:border-navy-950 data-[done]:text-navy-950 aria-[current=step]:border-yellow-400 aria-[current=step]:text-navy-950"
+      >
+        <span class="grid size-6 shrink-0 place-items-center rounded-full bg-surface-sunken text-micro group-aria-[current=step]:bg-yellow-400 group-data-[done]:bg-navy-950 group-data-[done]:text-white">
+          {i + 1}
+        </span>
+        <span class="max-sm:sr-only">{s.title}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="sr-only" aria-live="polite" data-step-status></p>
+
+  {errorSummary.length > 0 && (
+    <div role="alert" class="mb-8 rounded-card border-2 border-red-600 bg-white p-6">
+      <p class="font-display text-body font-bold text-navy-950">
+        Please fix the following and submit again:
+      </p>
+      <ul class="mt-3 list-disc pl-5 text-body-sm text-red-700">
+        {errorSummary.map((e) => (
+          <li>{e}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+  <div
+    role="alert"
+    class="mb-8 hidden rounded-card border-2 border-red-600 bg-white p-6 font-semibold text-red-700"
+    data-form-alert
+  ></div>
+
+  <!-- 1. Course -->
+  <fieldset class="step" data-step={step('course')}>
+    <legend class="step-title">Course for {ADMISSION_SESSION}</legend>
+    <div class="grid gap-6">
+      <ChoiceGroup
+        name="classApplied"
+        legend="Class applying for"
+        required
+        options={[
+          { value: 'XI', label: 'Class XI', hint: 'H.S. 1st year · AHSEC' },
+          { value: 'IX', label: 'Class IX', hint: 'Foundation · SEBA' },
+        ]}
+      />
+      <div class="grid gap-6" data-xi-only>
+        <ChoiceGroup
+          name="stream"
+          legend="Stream"
+          required
+          columns={3}
+          options={(Object.keys(electiveOptions) as Stream[]).map((s) => ({
+            value: s,
+            label: streamLabels[s],
+          }))}
+        />
+        <FormField
+          as="select"
+          name="mil"
+          label="MIL or Alternative English"
+          required
+          hint="English is compulsory for everyone; this is your second language subject."
+          options={MIL_OPTIONS.map((m) => ({ value: m, label: m }))}
+        />
+        <fieldset
+          class="flex flex-col gap-3"
+          data-choice-group="electives"
+          aria-describedby="field-electives-error field-electives-count"
+        >
+          <legend class="mb-1 text-body-sm font-semibold text-navy-950">
+            Choose {ELECTIVE_COUNT} more subjects{' '}
+            <span class="text-red-700" aria-hidden="true">
+              *
+            </span>
+          </legend>
+          <p id="field-electives-count" class="-mt-2 text-caption text-muted" data-elective-count>
+            Commerce students must include Accountancy and Business Studies.
+          </p>
+          {(Object.entries(electiveOptions) as [Stream, string[]][]).map(([stream, subjects]) => (
+            <div data-electives-for={stream}>
+              <p class="mb-2 text-caption font-semibold text-red-700 [.js_&]:hidden">
+                {streamLabels[stream]}
+              </p>
+              <div class="grid gap-3 sm:grid-cols-2">
+                {subjects.map((subject, i) => (
+                  <label class="flex cursor-pointer items-center gap-3 rounded-button border border-line bg-white px-4 py-3 text-body-sm transition-colors hover:border-muted has-checked:border-navy-950 has-checked:bg-surface has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-yellow-400">
+                    <input
+                      type="checkbox"
+                      name="electives"
+                      value={subject}
+                      id={i === 0 && stream === 'arts' ? 'field-electives' : undefined}
+                      class="size-4 shrink-0 accent-navy-950 focus-visible:outline-none"
+                    />
+                    {subject}
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p
+            id="field-electives-error"
+            data-error-for="electives"
+            class="text-caption font-semibold text-red-700 empty:hidden"
+            aria-live="polite"
+          ></p>
+        </fieldset>
+      </div>
+      <ChoiceGroup
+        name="medium"
+        legend="Medium of instruction"
+        required
+        options={[
+          { value: 'english', label: 'English' },
+          { value: 'assamese', label: 'Assamese' },
+        ]}
+      />
+      <ChoiceGroup
+        name="hostel"
+        legend="Do you need a hostel seat?"
+        required
+        columns={3}
+        options={[
+          { value: 'no', label: 'No' },
+          { value: 'girls', label: "Yes, girls' hostel" },
+          { value: 'boys', label: "Yes, boys' hostel" },
+        ]}
+      />
+    </div>
+  </fieldset>
+
+  <!-- 2. Student -->
+  <fieldset class="step" data-step={step('student')}>
+    <legend class="step-title">About the student</legend>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <FormField
+        name="fullName"
+        label="Full name"
+        required
+        autocomplete="name"
+        hint="As on your Class X certificate, in capital letters."
+        class="sm:col-span-2"
+      />
+      <FormField
+        name="dateOfBirth"
+        label="Date of birth"
+        type="date"
+        required
+        hint="As on your Class X admit card."
+        max={`${year - 12}-12-31`}
+      />
+      <FormField
+        as="select"
+        name="gender"
+        label="Gender"
+        required
+        options={[
+          { value: 'female', label: 'Female' },
+          { value: 'male', label: 'Male' },
+          { value: 'other', label: 'Other' },
+        ]}
+      />
+      <FormField
+        as="select"
+        name="caste"
+        label="Category"
+        required
+        options={labelled(CASTES, casteLabels)}
+      />
+      <FormField name="religion" label="Religion" maxlength={60} />
+      <ChoiceGroup
+        name="teaGarden"
+        legend="Do you belong to the tea garden community?"
+        required
+        options={[
+          { value: 'yes', label: 'Yes' },
+          { value: 'no', label: 'No' },
+        ]}
+        class="sm:col-span-2"
+      />
+      <FormField
+        name="email"
+        label="Email"
+        type="email"
+        required
+        autocomplete="email"
+        hint="We send your confirmation and reference number here."
+      />
+      <FormField
+        name="studentPhone"
+        label="Student's mobile"
+        type="tel"
+        autocomplete="tel"
+        inputmode="tel"
+      />
+      <FormField name="village" label="Village / town" required autocomplete="address-line1" />
+      <FormField name="postOffice" label="Post office" required />
+      <FormField name="district" label="District" required autocomplete="address-level2" />
+      <FormField name="state" label="State" required autocomplete="address-level1" value="Assam" />
+      <FormField
+        name="pin"
+        label="PIN code"
+        required
+        inputmode="numeric"
+        autocomplete="postal-code"
+        maxlength={6}
+      />
+    </div>
+  </fieldset>
+
+  <!-- 3. Parents -->
+  <fieldset class="step" data-step={step('family')}>
+    <legend class="step-title">Parents and guardian</legend>
+    <p class="-mt-4 mb-6 text-body-sm text-muted">Give at least one phone number we can reach.</p>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <FormField name="fatherName" label="Father's name" required />
+      <FormField name="fatherPhone" label="Father's mobile" type="tel" inputmode="tel" />
+      <FormField name="motherName" label="Mother's name" required />
+      <FormField name="motherPhone" label="Mother's mobile" type="tel" inputmode="tel" />
+      <FormField
+        name="guardianName"
+        label="Local guardian's name"
+        hint="If different from parents."
+      />
+      <FormField name="guardianPhone" label="Local guardian's mobile" type="tel" inputmode="tel" />
+    </div>
+  </fieldset>
+
+  <!-- 4. Previous education -->
+  <fieldset class="step" data-step={step('education')}>
+    <legend class="step-title">Class X (HSLC) details</legend>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <FormField name="schoolName" label="School last attended" required class="sm:col-span-2" />
+      <FormField
+        name="schoolAddress"
+        label="School address"
+        required
+        hint="Post office, district and state."
+        class="sm:col-span-2"
+        maxlength={200}
+      />
+      <FormField
+        as="select"
+        name="board"
+        label="Board"
+        required
+        options={labelled(BOARDS, boardLabels)}
+      />
+      <FormField
+        name="boardOther"
+        label="Name of the board"
+        hint="Only if you chose “Other board”."
+      />
+      <FormField
+        name="passingYear"
+        label="Year of passing"
+        type="number"
+        required
+        inputmode="numeric"
+        min={year - 6}
+        max={year}
+      />
+      <FormField
+        as="select"
+        name="division"
+        label="Division"
+        required
+        options={labelled(DIVISIONS, divisionLabels)}
+      />
+      <FormField name="rollCode" label="Roll" required maxlength={20} />
+      <FormField name="rollNumber" label="Number" required maxlength={20} />
+      <FormField
+        name="totalMarks"
+        label="Total marks obtained"
+        type="number"
+        required
+        inputmode="numeric"
+        min={0}
+        max={1000}
+      />
+      <FormField
+        name="percentage"
+        label="Percentage"
+        type="number"
+        required
+        inputmode="decimal"
+        min={0}
+        max={100}
+      />
+    </div>
+  </fieldset>
+
+  <!-- 5. Documents -->
+  <fieldset class="step" data-step={step('documents')}>
+    <legend class="step-title">Documents</legend>
+    <p class="-mt-4 mb-6 max-w-2xl text-body-sm text-muted">
+      Uploads are optional and help us process your application faster. Bring self-attested
+      photocopies of all documents to the college office either way.
+    </p>
+    <div class="grid gap-6 sm:grid-cols-2">
+      <FormField
+        name="photo"
+        label="Passport-size photo"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        hint="JPG, PNG or WEBP, up to 500 KB."
+      />
+      <FormField
+        name="marksheet"
+        label="Class X mark sheet"
+        type="file"
+        accept="application/pdf,image/jpeg,image/png"
+        hint="PDF, JPG or PNG, up to 2 MB."
+      />
+    </div>
+  </fieldset>
+
+  <!-- 6. Review -->
+  <fieldset class="step" data-step={step('review')}>
+    <legend class="step-title">Review and submit</legend>
+    <div
+      class="mb-8 hidden rounded-card border border-line bg-white p-6 [.js_&]:block"
+      data-summary
+    ></div>
+    <div class="grid gap-4">
+      <label class="flex cursor-pointer items-start gap-3 text-body-sm text-navy-950">
+        <input
+          type="checkbox"
+          name="declaration"
+          required
+          aria-describedby="field-declaration-error"
+          class="mt-1 size-4 shrink-0 accent-navy-950"
+        />
+        <span>
+          I declare that the information above is true and correct to the best of my knowledge, and
+          I will abide by the rules and regulations of the college.
+        </span>
+      </label>
+      <p
+        id="field-declaration-error"
+        data-error-for="declaration"
+        class="text-caption font-semibold text-red-700 empty:hidden"
+      ></p>
+      <label class="flex cursor-pointer items-start gap-3 text-body-sm text-navy-950">
+        <input
+          type="checkbox"
+          name="privacy"
+          required
+          aria-describedby="field-privacy-error"
+          class="mt-1 size-4 shrink-0 accent-navy-950"
+        />
+        <span>
+          I agree to the college storing these details to process my application, as described in
+          the
+          <a
+            href="/privacy"
+            class="font-semibold underline decoration-yellow-400 decoration-2 underline-offset-4"
+          >
+            privacy policy
+          </a>
+          .
+        </span>
+      </label>
+      <p
+        id="field-privacy-error"
+        data-error-for="privacy"
+        class="text-caption font-semibold text-red-700 empty:hidden"
+      ></p>
+    </div>
+  </fieldset>
+
+  <!-- Honeypot: visually hidden, skipped by keyboard and screen readers. -->
+  <div class="hidden" aria-hidden="true">
+    <label>
+      Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+    <Button variant="outline" attrs={{ 'data-prev': '', hidden: true }}>
+      Back
+    </Button>
+    <div class="ml-auto flex gap-3">
+      <Button variant="dark" size="lg" arrow attrs={{ 'data-next': '', hidden: true }}>
+        Continue
+      </Button>
+      <Button type="submit" size="lg" attrs={{ 'data-submit': '' }}>
+        Submit application
+      </Button>
+    </div>
+  </div>
+</form>
+
+<style>
+  @reference '../../styles/global.css';
+
+  .step {
+    @apply mb-14 min-w-0;
+  }
+  .step-title {
+    @apply mb-8 font-display text-title-md font-bold text-navy-950;
+  }
+  :global(.js) .step:not([data-active]) {
+    display: none;
+  }
+  :global(.js) .step {
+    @apply mb-0;
+  }
+</style>
+
+<script>
+  import { initApplicationForm } from '@/scripts/application-form';
+
+  const form = document.querySelector<HTMLFormElement>('[data-application-form]');
+  if (form) initApplicationForm(form);
+</script>

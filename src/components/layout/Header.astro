@@ -13,24 +13,26 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="bg-yellow-400 text-navy-950">
     <div class="container-site flex h-topbar items-center justify-between gap-6 text-micro font-semibold">
       <div class="flex items-center gap-6">
-        <a href={`tel:${site.contact.phones[0].tel}`} class="hover:underline">{site.contact.phones[0].display}</a>
-        <a href={`mailto:${site.contact.email}`} class="hidden hover:underline sm:inline">{site.contact.email}</a>
+        <a href={`tel:${site.contact.phones[0].tel}`} class="hover:underline">
+          {site.contact.phones[0].display}
+        </a>
+        <a href={`mailto:${site.contact.email}`} class="hidden hover:underline sm:inline">
+          {site.contact.email}
+        </a>
       </div>
       <nav aria-label="Utility" class="hidden md:block">
         <ul class="flex items-center gap-6">
-          {
-            utilityNav.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="hover:underline"
-                  {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
+          {utilityNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="hover:underline"
+                {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
@@ -43,24 +45,24 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
       <nav aria-label="Main" class="hidden lg:block">
         <ul class="flex items-center gap-1.5 xl:gap-2">
-          {
-            mainNav.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  class="rounded-button px-2.5 py-2 text-body-sm font-semibold text-white transition-colors hover:text-yellow-400 aria-[current=page]:text-yellow-400"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
+          {mainNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="rounded-button px-2.5 py-2 text-body-sm font-semibold text-white transition-colors hover:text-yellow-400 aria-[current=page]:text-yellow-400"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
 
       <div class="flex items-center gap-3">
-        <Button href="/admissions/apply" class="hidden sm:inline-flex">Apply Now</Button>
+        <Button href="/admissions/apply" class="hidden sm:inline-flex">
+          Apply Now
+        </Button>
         <button
           type="button"
           class="group grid size-11 place-items-center rounded-button text-white hover:bg-white/10 lg:hidden"
@@ -76,23 +78,28 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </div>
 
     <!-- Mobile menu -->
-    <nav id="mobile-menu" aria-label="Main" class="hidden border-t border-white/10 lg:hidden" data-menu>
+    <nav
+      id="mobile-menu"
+      aria-label="Main"
+      class="hidden border-t border-white/10 lg:hidden"
+      data-menu
+    >
       <ul class="container-site flex flex-col py-4">
-        {
-          [...mainNav, ...utilityNav].map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                class="block py-3 font-display text-title-sm font-bold text-white aria-[current=page]:text-yellow-400"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+        {[...mainNav, ...utilityNav].map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="block py-3 font-display text-title-sm font-bold text-white aria-[current=page]:text-yellow-400"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
         <li class="pt-4 sm:hidden">
-          <Button href="/admissions/apply" size="lg" class="w-full">Apply Now</Button>
+          <Button href="/admissions/apply" size="lg" class="w-full">
+            Apply Now
+          </Button>
         </li>
       </ul>
     </nav>

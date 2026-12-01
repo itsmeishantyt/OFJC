@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import ProsePageLayout from '@/layouts/ProsePageLayout.astro';
+import { sectionNav } from '@/lib/site';
+
+const issues = (await getCollection('magazine')).sort((a, b) =>
+  b.data.session.localeCompare(a.data.session),
+);
+---
+
+<ProsePageLayout
+  page="magazine"
+  parents={[{ label: 'Student Life', href: '/student-life' }]}
+  sectionNav={{ label: 'Student life', items: sectionNav.studentLife }}
+>
+  <h2 class="mt-16 font-display text-title-lg font-bold text-navy-950">Past issues</h2>
+  <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4">
+    {issues.map((i) => (
+      <li>
+        <figure>
+          <Image
+            src={i.data.cover}
+            alt={`Cover of The Orient, ${i.data.session}`}
+            widths={[200, 300]}
+            sizes="(min-width: 640px) 25vw, 50vw"
+            class="aspect-3/4 w-full rounded-card bg-surface-sunken object-cover"
+          />
+          <figcaption class="mt-3 text-body-sm">
+            <span class="block font-display font-bold text-navy-950">{i.data.session}</span>
+            <span class="text-muted">{i.data.issue}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</ProsePageLayout>

@@ -1,0 +1,10 @@
+---
+import ProsePageLayout from '@/layouts/ProsePageLayout.astro';
+import { sectionNav } from '@/lib/site';
+---
+
+<ProsePageLayout
+  page="examinations"
+  parents={[{ label: 'Academics', href: '/academics' }]}
+  sectionNav={{ label: 'Academics', items: sectionNav.academics }}
+/>

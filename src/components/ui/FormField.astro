@@ -59,40 +59,63 @@ const common = { id, name, required, 'aria-describedby': describedBy };
 <div class:list={['flex flex-col gap-2', className]}>
   <label for={id} class="text-body-sm font-semibold text-navy-950">
     {label}
-    {required ? <span class="text-red-700" aria-hidden="true">*</span> : <span class="font-normal text-muted"> (optional)</span>}
+    {required ? (
+      <span class="text-red-700" aria-hidden="true">
+        *
+      </span>
+    ) : (
+      <span class="font-normal text-muted"> (optional)</span>
+    )}
   </label>
 
-  {
-    as === 'select' ? (
-      <select {...common} class:list={[control, 'appearance-none bg-no-repeat']}>
-        <option value="">Select…</option>
-        {options.map((o) => (
-          <option value={o.value} selected={o.value === value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    ) : as === 'textarea' ? (
-      <textarea {...common} rows={rows} maxlength={maxlength} placeholder={placeholder} class={control}>
+  {as === 'select' ? (
+    <select {...common} class:list={[control, 'appearance-none bg-no-repeat']}>
+      <option value="">Select…</option>
+      {options.map((o) => (
+        <option value={o.value} selected={o.value === value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  ) : as === 'textarea' ? (
+    <textarea
+      {...common}
+      rows={rows}
+      maxlength={maxlength}
+      placeholder={placeholder}
+      class={control}
+    >
         {value}
       </textarea>
-    ) : (
-      <input
-        {...common}
-        type={type}
-        value={value}
-        placeholder={placeholder}
-        autocomplete={autocomplete}
-        inputmode={inputmode}
-        accept={accept}
-        min={min}
-        max={max}
-        maxlength={maxlength}
-        class:list={[control, type === 'file' && 'file:mr-4 file:rounded-badge file:border-0 file:bg-navy-950 file:px-3 file:py-1.5 file:text-micro file:font-semibold file:text-white']}
-      />
-    )
-  }
+  ) : (
+    <input
+      {...common}
+      type={type}
+      value={value}
+      placeholder={placeholder}
+      autocomplete={autocomplete}
+      inputmode={inputmode}
+      accept={accept}
+      min={min}
+      max={max}
+      maxlength={maxlength}
+      class:list={[
+        control,
+        type === 'file' &&
+          'file:mr-4 file:rounded-badge file:border-0 file:bg-navy-950 file:px-3 file:py-1.5 file:text-micro file:font-semibold file:text-white',
+      ]}
+    />
+  )}
 
-  {hint && <p id={`${id}-hint`} class="text-caption text-muted">{hint}</p>}
-  <p id={`${id}-error`} data-error-for={name} class="text-caption font-semibold text-red-700 empty:hidden" aria-live="polite"></p>
+  {hint && (
+    <p id={`${id}-hint`} class="text-caption text-muted">
+      {hint}
+    </p>
+  )}
+  <p
+    id={`${id}-error`}
+    data-error-for={name}
+    class="text-caption font-semibold text-red-700 empty:hidden"
+    aria-live="polite"
+  ></p>
 </div>

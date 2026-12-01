@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+import PhotoTile from '@/components/ui/PhotoTile.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { byOrder } from '@/lib/format';
+import { sectionNav } from '@/lib/site';
+
+const facilities = (await getCollection('facilities')).sort(byOrder);
+---
+
+<PageLayout
+  title="Facilities"
+  heading="Safe, simple and close to nature."
+  lede="Hostels for girls and boys, a canteen, and a quiet campus that is easy to reach."
+  description="Facilities at Orient Flower Junior College: girls' and boys' hostels, canteen, transport and campus."
+  breadcrumbs={[{ label: 'Facilities', href: '/facilities' }]}
+  sectionNav={{ label: 'Facilities', items: sectionNav.facilities }}
+>
+  <Section>
+    <div class="grid gap-x-5 gap-y-12 md:grid-cols-2">
+      {facilities.map((f) => (
+        <article id={f.id} class="scroll-mt-8">
+          <PhotoTile
+            image={f.data.image}
+            alt={f.data.image ? f.data.title : `${f.data.title} (photo coming soon)`}
+            tone={f.data.tone}
+            caption={f.data.image ? undefined : f.data.title}
+            class="aspect-video"
+            sizes="(min-width: 768px) 600px, 100vw"
+          />
+          <h2 class="mt-6 font-display text-title-md font-bold text-navy-950">{f.data.title}</h2>
+          <p class="mt-2 max-w-xl text-body text-muted">{f.data.summary}</p>
+          {f.data.details.length > 0 && (
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-body-sm text-muted marker:text-red-600">
+              {f.data.details.map((d) => (
+                <li>{d}</li>
+              ))}
+            </ul>
+          )}
+          {f.data.href && (
+            <Button href={f.data.href} variant="outline" arrow class="mt-5">
+              Hostel details
+            </Button>
+          )}
+        </article>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

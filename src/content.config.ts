@@ -161,8 +161,7 @@ const gallery = defineCollection({
 
 const magazine = defineCollection({
   loader: yaml('magazine'),
-  schema: ({ image }) =>
-    z.object({ session: z.string(), issue: z.string(), cover: image() }),
+  schema: ({ image }) => z.object({ session: z.string(), issue: z.string(), cover: image() }),
 });
 
 const awards = defineCollection({

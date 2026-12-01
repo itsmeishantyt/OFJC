@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import StreamCard from '@/components/ui/StreamCard.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { byOrder } from '@/lib/format';
+import { sectionNav, site } from '@/lib/site';
+
+const programs = (await getCollection('programs')).sort(byOrder);
+const departments = await getCollection('departments');
+const faculty = await getCollection('faculty');
+---
+
+<PageLayout
+  title="Academics"
+  heading="Three pathways. One commitment to excellence."
+  lede={`Arts, Science and Commerce under ${site.boards.higherSecondary}, with a foundation under ${site.boards.secondary}.`}
+  description="Streams and subjects at Orient Flower Junior College: Arts, Science and Commerce (AHSEC) and Classes IX–X (SEBA)."
+  breadcrumbs={[{ label: 'Academics', href: '/academics' }]}
+  sectionNav={{ label: 'Academics', items: sectionNav.academics }}
+>
+  <Section labelledby="streams-title">
+    <SectionHeading id="streams-title" title="Choose your stream" />
+    <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      {programs.map((p) => (
+        <StreamCard
+          label={p.data.cardLabel}
+          title={p.data.title}
+          blurb={p.data.cardBlurb}
+          href={`/academics/${p.id}`}
+          tone={p.data.color}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="white" labelledby="how-title">
+    <SectionHeading id="how-title" eyebrow="How we teach" title="Small steps, checked often." />
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <FeatureCard
+        icon="book"
+        tone="navy"
+        title={`${departments.length} departments`}
+        body={`${faculty.length} postgraduate teachers covering every subject taught on campus.`}
+      />
+      <FeatureCard
+        icon="trophy"
+        tone="yellow"
+        title="Continuous assessment"
+        body="Periodic tests through the year, with feedback to students and parents."
+      />
+      <FeatureCard
+        icon="user"
+        title="Hand-holding approach"
+        body="No undue pressure on marks; individual guidance where each student needs it."
+      />
+    </div>
+    <div class="mt-10 flex flex-wrap gap-3.5">
+      <Button href="/academics/faculty" variant="dark" arrow>
+        Meet the faculty
+      </Button>
+      <Button href="/academics/results" variant="outline">
+        Past results
+      </Button>
+    </div>
+  </Section>
+</PageLayout>

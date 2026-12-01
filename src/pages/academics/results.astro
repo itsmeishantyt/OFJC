@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import PersonCard from '@/components/ui/PersonCard.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { sectionNav } from '@/lib/site';
+
+const results = await getCollection('results');
+const years = [...new Set(results.map((r) => r.data.year))].sort((a, b) => b - a);
+const byYear = years.map((year) => ({
+  year,
+  toppers: results
+    .filter((r) => r.data.year === year)
+    .sort((a, b) => b.data.percentage - a.data.percentage),
+}));
+---
+
+<PageLayout
+  title="Past results"
+  heading="Our results speak for us."
+  lede="First-division and star-mark holders in the AHSEC Higher Secondary examination, year after year."
+  description="AHSEC Higher Secondary toppers from Orient Flower Junior College by year and stream."
+  breadcrumbs={[
+    { label: 'Academics', href: '/academics' },
+    { label: 'Results', href: '/academics/results' },
+  ]}
+  sectionNav={{ label: 'Academics', items: sectionNav.academics }}
+>
+  <Section>
+    <div class="space-y-16">
+      {byYear.map(({ year, toppers }) => (
+        <section aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`} class="font-display text-title-lg font-bold text-navy-950">
+            {year}
+          </h2>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {toppers.map((t) => (
+              <PersonCard
+                name={t.data.name}
+                photo={t.data.photo}
+                role={`${t.data.percentage.toFixed(1)}%`}
+                lines={[t.data.stream]}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

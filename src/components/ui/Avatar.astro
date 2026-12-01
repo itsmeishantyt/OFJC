@@ -23,26 +23,28 @@ const initials = name
   .join('');
 ---
 
-{
-  photo ? (
-    <Image
-      src={photo}
-      alt=""
-      width={px[size]}
-      height={px[size]}
-      densities={[1, 2]}
-      class:list={['shrink-0 rounded-full bg-navy-800 object-cover object-top', sizes[size], className]}
-    />
-  ) : (
-    <span
-      aria-hidden="true"
-      class:list={[
-        'texture-stripes grid shrink-0 place-items-center rounded-full bg-navy-800 font-display text-title-sm font-bold text-white',
-        sizes[size],
-        className,
-      ]}
-    >
-      {initials}
-    </span>
-  )
-}
+{photo ? (
+  <Image
+    src={photo}
+    alt=""
+    width={px[size]}
+    height={px[size]}
+    densities={[1, 2]}
+    class:list={[
+      'shrink-0 rounded-full bg-navy-800 object-cover object-top',
+      sizes[size],
+      className,
+    ]}
+  />
+) : (
+  <span
+    aria-hidden="true"
+    class:list={[
+      'texture-stripes grid shrink-0 place-items-center rounded-full bg-navy-800 font-display text-title-sm font-bold text-white',
+      sizes[size],
+      className,
+    ]}
+  >
+    {initials}
+  </span>
+)}

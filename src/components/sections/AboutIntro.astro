@@ -19,13 +19,11 @@ const { copy, campus, students } = Astro.props;
     <div>
       <SectionHeading id="about-title" eyebrow={copy.eyebrow} title={copy.title} />
       {copy.body && <p class="mt-8 max-w-xl text-body text-muted">{copy.body}</p>}
-      {
-        copy.primary && (
-          <Button href={copy.primary.href} variant="dark" arrow class="mt-8 h-13">
-            {copy.primary.label}
-          </Button>
-        )
-      }
+      {copy.primary && (
+        <Button href={copy.primary.href} variant="dark" arrow class="mt-8 h-13">
+          {copy.primary.label}
+        </Button>
+      )}
     </div>
 
     <div class="grid grid-cols-2 grid-rows-[repeat(2,var(--spacing-tile-sm))] gap-4">

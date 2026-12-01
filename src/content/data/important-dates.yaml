@@ -1,4 +1,10 @@
 # DEMO: indicative dates based on the usual April/May schedule. Replace with confirmed dates.
-- { id: open, order: 1, label: Applications open, date: After HSLC results (April–May 2026), demo: true }
+- {
+    id: open,
+    order: 1,
+    label: Applications open,
+    date: After HSLC results (April–May 2026),
+    demo: true,
+  }
 - { id: second, order: 2, label: 2nd fee instalment due, date: November, demo: true }
 - { id: third, order: 3, label: 3rd fee instalment due, date: January, demo: true }

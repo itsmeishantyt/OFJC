@@ -48,21 +48,19 @@ const classes = [
 const isExternal = href?.startsWith('http');
 ---
 
-{
-  href ? (
-    <a
-      href={href}
-      class:list={classes}
-      {...(isExternal ? { target: '_blank', rel: 'noopener' } : {})}
-      {...attrs}
-    >
-      <slot />
-      {arrow && <ArrowRight aria-hidden="true" class="size-4" stroke-width={2.25} />}
-    </a>
-  ) : (
-    <button type={type} class:list={classes} {...attrs}>
-      <slot />
-      {arrow && <ArrowRight aria-hidden="true" class="size-4" stroke-width={2.25} />}
-    </button>
-  )
-}
+{href ? (
+  <a
+    href={href}
+    class:list={classes}
+    {...(isExternal ? { target: '_blank', rel: 'noopener' } : {})}
+    {...attrs}
+  >
+    <slot />
+    {arrow && <ArrowRight aria-hidden="true" class="size-4" stroke-width={2.25} />}
+  </a>
+) : (
+  <button type={type} class:list={classes} {...attrs}>
+    <slot />
+    {arrow && <ArrowRight aria-hidden="true" class="size-4" stroke-width={2.25} />}
+  </button>
+)}

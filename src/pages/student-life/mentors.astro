@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import PersonCard from '@/components/ui/PersonCard.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { byOrder } from '@/lib/format';
+import { sectionNav } from '@/lib/site';
+
+const mentors = (await getCollection('mentors')).sort(byOrder);
+---
+
+<PageLayout
+  title="Mentors & guest lecturers"
+  heading="Mentored by minds from around the world."
+  lede="Academicians, intellectuals and professionals who have shared their experience with OFJC students."
+  description="Guest lecturers and mentors at Orient Flower Junior College, from universities in India, Nepal and the United Kingdom."
+  breadcrumbs={[
+    { label: 'Student Life', href: '/student-life' },
+    { label: 'Mentors', href: '/student-life/mentors' },
+  ]}
+  sectionNav={{ label: 'Student life', items: sectionNav.studentLife }}
+>
+  <Section>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {mentors.map((m) => (
+        <PersonCard
+          name={m.data.name}
+          photo={m.data.photo}
+          lines={m.data.affiliation}
+          headingLevel="h2"
+        >
+          <p class="mt-4 text-body-sm text-navy-950">{m.data.summary}</p>
+          <blockquote class="mt-4 border-l-3 border-yellow-400 pl-4 text-caption text-muted">
+            “{m.data.quote}” <cite class="not-italic">({m.data.quoteBy})</cite>
+          </blockquote>
+        </PersonCard>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import ProsePageLayout from '@/layouts/ProsePageLayout.astro';
+import { sectionNav } from '@/lib/site';
+
+const awards = (await getCollection('awards')).sort((a, b) => b.data.year - a.data.year);
+---
+
+<ProsePageLayout
+  page="orient-award"
+  parents={[{ label: 'Student Life', href: '/student-life' }]}
+  sectionNav={{ label: 'Student life', items: sectionNav.studentLife }}
+>
+  <div class="mt-16 space-y-16">
+    {awards.map((a) => (
+      <section aria-labelledby={`award-${a.id}`}>
+        <p class="eyebrow text-red-700">{a.data.year}</p>
+        <h2 id={`award-${a.id}`} class="mt-2 font-display text-title-lg font-bold text-navy-950">
+          {a.data.recipient}
+        </h2>
+        <p class="mt-2 text-body text-muted">{a.data.citation}</p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {a.data.images.map((img) => (
+            <Image
+              src={img.src}
+              alt={img.alt}
+              widths={[400, 800]}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              class="w-full rounded-card bg-surface-sunken"
+            />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</ProsePageLayout>

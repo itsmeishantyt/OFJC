@@ -5,7 +5,7 @@ updated: 2026-12-02
 demo: true
 ---
 
-*Draft for review by the college.*
+_Draft for review by the college._
 
 ## What we collect
 

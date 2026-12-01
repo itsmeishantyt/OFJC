@@ -1,0 +1,26 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { mainNav } from '@/lib/site';
+---
+
+<PageLayout
+  title="Page not found"
+  heading="This page has moved or never existed."
+  lede="Our website has a new home. Try one of these instead."
+  noindex
+  breadcrumbs={[{ label: 'Page not found', href: '/404' }]}
+>
+  <Section>
+    <ul class="flex flex-wrap gap-3">
+      {mainNav.map((item) => (
+        <li>
+          <Button href={item.href} variant={item.href === '/' ? 'dark' : 'outline'}>
+            {item.label}
+          </Button>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</PageLayout>

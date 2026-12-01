@@ -17,7 +17,11 @@ const { title, lede, eyebrow, breadcrumbs } = Astro.props;
 <section class="texture-stripes border-b-4 border-red-600 bg-navy-950 pt-10 pb-16 lg:pb-20">
   <div class="container-site">
     <Breadcrumbs items={breadcrumbs} />
-    {eyebrow && <Eyebrow tone="yellow" dot class="mt-12">{eyebrow}</Eyebrow>}
+    {eyebrow && (
+      <Eyebrow tone="yellow" dot class="mt-12">
+        {eyebrow}
+      </Eyebrow>
+    )}
     <h1
       class:list={[
         'max-w-4xl font-display text-display-lg font-black text-pretty text-white',

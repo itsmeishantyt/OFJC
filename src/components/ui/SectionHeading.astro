@@ -25,12 +25,7 @@ const {
 const hasAction = Astro.slots.has('action');
 ---
 
-<div
-  class:list={[
-    hasAction && 'flex flex-wrap items-end justify-between gap-6',
-    className,
-  ]}
->
+<div class:list={[hasAction && 'flex flex-wrap items-end justify-between gap-6', className]}>
   <div class:list={[width === 'narrow' ? 'max-w-3xl' : 'max-w-5xl']}>
     {eyebrow && <Eyebrow class="mb-4">{eyebrow}</Eyebrow>}
     <Tag

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import ProsePageLayout from '@/layouts/ProsePageLayout.astro';
+import { byOrder } from '@/lib/format';
+import { sectionNav } from '@/lib/site';
+
+const schemes = (await getCollection('scholarships')).sort(byOrder);
+const tones = ['navy', 'yellow', 'royal'] as const;
+---
+
+<ProsePageLayout
+  page="scholarships"
+  parents={[{ label: 'Admissions', href: '/admissions' }]}
+  sectionNav={{ label: 'Admissions', items: sectionNav.admissions }}
+>
+  <h2 class="mt-16 font-display text-title-lg font-bold text-navy-950">Scholarships for girls</h2>
+  <div class="mt-8 grid gap-4 md:grid-cols-3">
+    {schemes.map((s, i) => (
+      <FeatureCard
+        title={s.data.title}
+        body={[`${s.data.category} · ${s.data.seats} · ${s.data.duration}`, s.data.note]
+          .filter(Boolean)
+          .join('. ')}
+        icon="trophy"
+        tone={tones[i % tones.length]}
+      />
+    ))}
+  </div>
+</ProsePageLayout>

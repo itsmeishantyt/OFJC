@@ -8,11 +8,19 @@ interface Props {
   icon?: IconName;
   tone?: Tone;
   wide?: boolean;
-  headingLevel?: 'h3' | 'h4';
+  headingLevel?: 'h2' | 'h3' | 'h4';
   class?: string;
 }
 
-const { title, body, icon, tone = 'white', wide = false, headingLevel: H = 'h3', class: className } = Astro.props;
+const {
+  title,
+  body,
+  icon,
+  tone = 'white',
+  wide = false,
+  headingLevel: H = 'h3',
+  class: className,
+} = Astro.props;
 
 const iconColor: Record<Tone, string> = {
   navy: 'text-yellow-400',

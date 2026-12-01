@@ -1,0 +1,66 @@
+---
+import { CircleCheck } from '@lucide/astro';
+import Button from '@/components/ui/Button.astro';
+import Section from '@/components/ui/Section.astro';
+import SubjectList from '@/components/ui/SubjectList.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getSection } from '@/lib/content';
+import { site } from '@/lib/site';
+
+export const prerender = false;
+
+const raw = Astro.url.searchParams.get('ref') ?? '';
+const reference = /^OFJC-\d{2}-[A-Z0-9]{6}$/.test(raw) ? raw : undefined;
+const documents = await getSection('admission-documents');
+---
+
+<PageLayout
+  title="Application received"
+  heading="Application received."
+  lede="Thank you. We have saved your application."
+  noindex
+  breadcrumbs={[
+    { label: 'Admissions', href: '/admissions' },
+    { label: 'Application received', href: '/admissions/apply/success' },
+  ]}
+>
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="rounded-panel bg-white p-8 sm:p-10">
+        <CircleCheck aria-hidden="true" class="size-10 text-navy-950" stroke-width={1.75} />
+        {reference ? (
+          <>
+            <p class="mt-6 text-body-sm text-muted">Your reference number</p>
+            <p class="font-display text-display-md font-black text-navy-950 tabular-nums">
+              {reference}
+            </p>
+            <p class="mt-4 text-body text-muted">
+              Note it down. If you gave an email address, we have also sent it to you.
+            </p>
+          </>
+        ) : (
+          <p class="mt-6 text-body text-muted">Check your email for your reference number.</p>
+        )}
+        <h2 class="mt-10 font-display text-title-sm font-bold text-navy-950">What happens next</h2>
+        <p class="mt-3 text-body text-muted">
+          Visit the college office in {site.contact.address.locality} with your documents and
+          reference number. Your seat is confirmed when the first fee instalment is paid.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3.5">
+          <Button href="/admissions#fees" variant="dark">
+            See fees
+          </Button>
+          <Button href="/" variant="outline">
+            Back to home
+          </Button>
+        </div>
+      </div>
+      <SubjectList
+        title={documents.title}
+        subjects={documents.notes}
+        note={documents.body}
+        tone="navy"
+      />
+    </div>
+  </Section>
+</PageLayout>

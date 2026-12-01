@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import NewsCard from '@/components/ui/NewsCard.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+
+const items = (await getCollection('news')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<PageLayout
+  title="News & notices"
+  heading="Latest from campus"
+  lede="Admission announcements, scholarships, events and notices."
+  description="News, events and notices from Orient Flower Junior College, Biswanath Chariali."
+  breadcrumbs={[{ label: 'News', href: '/news' }]}
+>
+  <Section tone="white">
+    {items.length ? (
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((n) => (
+          <NewsCard
+            title={n.data.title}
+            summary={n.data.summary}
+            date={n.data.date}
+            href={`/news/${n.id}`}
+            featured={n.data.featured}
+            headingLevel="h2"
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="text-body text-muted">
+        No news yet. Check back soon, or call the office for admission dates.
+      </p>
+    )}
+  </Section>
+</PageLayout>

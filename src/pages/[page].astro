@@ -1,0 +1,14 @@
+---
+/** Standalone text pages: privacy, terms, mandatory disclosure. */
+import type { GetStaticPaths } from 'astro';
+import ProsePageLayout from '@/layouts/ProsePageLayout.astro';
+
+export const getStaticPaths = (() =>
+  ['privacy', 'terms', 'mandatory-disclosure'].map((page) => ({
+    params: { page },
+  }))) satisfies GetStaticPaths;
+
+const { page } = Astro.params;
+---
+
+<ProsePageLayout page={page} />

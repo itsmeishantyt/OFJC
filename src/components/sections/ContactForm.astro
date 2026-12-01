@@ -1,0 +1,124 @@
+---
+import { actions } from 'astro:actions';
+import Button from '@/components/ui/Button.astro';
+import FormField from '@/components/ui/FormField.astro';
+
+interface Props {
+  sent?: boolean;
+  errorSummary?: string[];
+}
+
+const { sent = false, errorSummary = [] } = Astro.props;
+---
+
+<div
+  role="status"
+  tabindex="-1"
+  hidden={!sent}
+  class="rounded-card bg-yellow-400 p-6 text-navy-950"
+  data-contact-sent
+>
+  <p class="font-display text-title-sm font-bold">Message sent.</p>
+  <p class="mt-1 text-body-sm">Thanks for getting in touch. We'll reply within two working days.</p>
+</div>
+
+<form
+  method="POST"
+  action={actions.sendContactMessage}
+  novalidate
+  hidden={sent}
+  class="grid gap-6 sm:grid-cols-2"
+  data-contact-form
+>
+  {errorSummary.length > 0 && (
+    <ul
+      role="alert"
+      class="list-disc rounded-card border-2 border-red-600 bg-white p-5 pl-10 text-body-sm text-red-700 sm:col-span-2"
+    >
+      {errorSummary.map((e) => (
+        <li>{e}</li>
+      ))}
+    </ul>
+  )}
+  <p
+    role="alert"
+    class="hidden rounded-card border-2 border-red-600 bg-white p-5 font-semibold text-red-700 sm:col-span-2"
+    data-form-alert
+  ></p>
+  <FormField name="firstName" label="First name" required autocomplete="given-name" />
+  <FormField name="lastName" label="Last name" autocomplete="family-name" />
+  <FormField name="email" label="Email" type="email" required autocomplete="email" />
+  <FormField name="phone" label="Mobile number" type="tel" inputmode="tel" autocomplete="tel" />
+  <FormField
+    as="textarea"
+    name="message"
+    label="How can we help?"
+    required
+    maxlength={2000}
+    class="sm:col-span-2"
+  />
+  <div class="hidden" aria-hidden="true">
+    <label>
+      Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <div class="sm:col-span-2">
+    <Button type="submit" size="lg" variant="dark" attrs={{ 'data-submit': '' }}>
+      Send message
+    </Button>
+  </div>
+</form>
+
+<script>
+  import { actions, isInputError } from 'astro:actions';
+  import {
+    focusFirstError,
+    issuesToErrors,
+    readValues,
+    serverFieldErrors,
+    showErrors,
+  } from '@/lib/client/form';
+  import { contactSchema } from '@/lib/schemas/contact';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const sent = document.querySelector<HTMLElement>('[data-contact-sent]');
+  const alertBox = form?.querySelector<HTMLElement>('[data-form-alert]');
+  const submit = form?.querySelector<HTMLButtonElement>('[data-submit]');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertBox?.classList.add('hidden');
+    const parsed = contactSchema.safeParse(readValues(form, contactSchema.shape));
+    if (!parsed.success) {
+      const errors = issuesToErrors(parsed.error.issues);
+      showErrors(form, errors);
+      return focusFirstError(form, errors);
+    }
+    showErrors(form, {});
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+    }
+    const { error } = await actions.sendContactMessage(new FormData(form));
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = 'Send message';
+    }
+    if (!error) {
+      form.hidden = true;
+      if (sent) sent.hidden = false;
+      sent?.focus();
+      return;
+    }
+    if (isInputError(error)) {
+      const errors = serverFieldErrors(error.fields as Record<string, string[]>);
+      showErrors(form, errors);
+      return focusFirstError(form, errors);
+    }
+    if (alertBox) {
+      alertBox.textContent =
+        error.message || 'Something went wrong. Please try again, or call the college office.';
+      alertBox.classList.remove('hidden');
+    }
+  });
+</script>

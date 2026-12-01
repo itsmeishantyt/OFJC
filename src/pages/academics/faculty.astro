@@ -1,0 +1,48 @@
+---
+import PersonCard from '@/components/ui/PersonCard.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getDepartmentsWithFaculty } from '@/lib/faculty';
+import { sectionNav, site } from '@/lib/site';
+
+const groups = await getDepartmentsWithFaculty();
+const teachers = groups.flatMap((g) =>
+  g.faculty.map((f) => ({ ...f, departmentName: g.department.data.name })),
+);
+---
+
+<PageLayout
+  title="Faculty"
+  heading="Teachers who mentor every student."
+  lede="A dedicated, committed group of teachers who work tirelessly for the well-being of our students."
+  description={`Meet the ${teachers.length} faculty members of ${site.name}, with their departments and qualifications.`}
+  breadcrumbs={[
+    { label: 'Academics', href: '/academics' },
+    { label: 'Faculty', href: '/academics/faculty' },
+  ]}
+  sectionNav={{ label: 'Academics', items: sectionNav.academics }}
+>
+  <Section>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {teachers.map((t) => (
+        <PersonCard
+          name={t.data.name}
+          photo={t.data.photo}
+          role={t.departmentName}
+          lines={[t.data.qualifications, ...(t.data.role ? [t.data.role] : [])]}
+          headingLevel="h2"
+        />
+      ))}
+    </div>
+    <p class="mt-10 text-body-sm text-muted">
+      We also invite eminent academicians to give guest lectures. See
+      <a
+        href="/student-life/mentors"
+        class="font-semibold text-navy-950 underline decoration-yellow-400 decoration-2 underline-offset-4"
+      >
+        our mentors
+      </a>
+      .
+    </p>
+  </Section>
+</PageLayout>

@@ -16,21 +16,21 @@ const { copy, programs } = Astro.props;
     <div class="flex flex-wrap items-end justify-between gap-8">
       <SectionHeading id="pathways-title" title={copy.title} tone="dark" class="max-w-3xl" />
       <ul class="max-w-56 text-body-sm text-on-dark-muted">
-        {copy.notes.map((note) => <li>{note}</li>)}
+        {copy.notes.map((note) => (
+          <li>{note}</li>
+        ))}
       </ul>
     </div>
     <div class="mt-14 grid gap-5 md:grid-cols-3">
-      {
-        programs.map((p) => (
-          <StreamCard
-            label={p.data.cardLabel}
-            title={p.data.title}
-            blurb={p.data.cardBlurb}
-            href={`/academics/${p.id}`}
-            tone={p.data.color}
-          />
-        ))
-      }
+      {programs.map((p) => (
+        <StreamCard
+          label={p.data.cardLabel}
+          title={p.data.title}
+          blurb={p.data.cardBlurb}
+          href={`/academics/${p.id}`}
+          tone={p.data.color}
+        />
+      ))}
     </div>
   </div>
 </section>

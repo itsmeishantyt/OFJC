@@ -1,6 +1,11 @@
 # "The Orient", the annual college magazine.
 - { id: '2016-17', session: 2016-17, issue: Eighth issue, cover: ../../assets/magazine/2016-17.jpg }
-- { id: '2015-16', session: 2015-16, issue: Seventh issue, cover: ../../assets/magazine/2015-16.jpg }
+- {
+    id: '2015-16',
+    session: 2015-16,
+    issue: Seventh issue,
+    cover: ../../assets/magazine/2015-16.jpg,
+  }
 - { id: '2014-15', session: 2014-15, issue: Sixth issue, cover: ../../assets/magazine/2014-15.jpg }
 - { id: '2013-14', session: 2013-14, issue: Fifth issue, cover: ../../assets/magazine/2013-14.jpg }
 - { id: '2012-13', session: 2012-13, issue: Fourth issue, cover: ../../assets/magazine/2012-13.jpg }

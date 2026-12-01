@@ -35,3 +35,20 @@ cta:
 
 gallery:
   title: A glimpse of life at OFJC.
+
+# ---- Admissions page ----
+admission-documents:
+  title: Documents to bring
+  body: One self-attested photocopy of each.
+  notes:
+    - Recent passport-size photograph
+    - Class X board mark sheet (online mark sheet accepted)
+    - Class X board pass certificate
+    - Class X admit card
+    - Board registration certificate (Class IX / X)
+    - Caste certificate, if applicable
+    - Migration certificate, for boards other than SEBA (within one month of admission)
+
+admission-eligibility:
+  title: Who can apply
+  body: Students who have passed the HSLC (SEBA) or an equivalent Class X examination can apply for Class XI. Admission usually opens right after the HSLC results, mostly in April or May.

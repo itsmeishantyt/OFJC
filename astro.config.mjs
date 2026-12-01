@@ -47,6 +47,10 @@ export default defineConfig({
   redirects: Object.fromEntries(
     Object.entries(redirects).map(([from, to]) => [from, { status: 301, destination: to }]),
   ),
+  security: {
+    // Application uploads (photo ≤ 0.5 MB + mark sheet ≤ 2 MB) stay under Vercel's 4.5 MB body limit.
+    actionBodySizeLimit: 4 * 1024 * 1024,
+  },
   env: {
     schema: {
       DATABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),

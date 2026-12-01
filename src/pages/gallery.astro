@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import PhotoTile from '@/components/ui/PhotoTile.astro';
+import Section from '@/components/ui/Section.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { byOrder } from '@/lib/format';
+import { sectionNav } from '@/lib/site';
+
+const items = (await getCollection('gallery')).sort(byOrder);
+const categories = [
+  { id: 'campus', title: 'Campus' },
+  { id: 'students', title: 'Students' },
+  { id: 'events', title: 'Events & celebrations' },
+  { id: 'tours', title: 'Educational tours' },
+  { id: 'hostel', title: 'Hostel' },
+] as const;
+const groups = categories
+  .map((c) => ({ ...c, items: items.filter((i) => i.data.category === c.id) }))
+  .filter((g) => g.items.length);
+---
+
+<PageLayout
+  title="Gallery"
+  heading="A glimpse of life at OFJC."
+  description="Photos of the Orient Flower Junior College campus, students, events, tours and hostel."
+  breadcrumbs={[{ label: 'Gallery', href: '/gallery' }]}
+  sectionNav={{ label: 'Student life', items: sectionNav.studentLife }}
+>
+  <Section>
+    <nav aria-label="Gallery sections" class="mb-12 flex flex-wrap gap-2">
+      {groups.map((g) => (
+        <a
+          href={`#${g.id}`}
+          class="rounded-full border border-line bg-white px-4 py-2 text-body-sm font-semibold text-navy-950 hover:border-navy-950"
+        >
+          {g.title}
+        </a>
+      ))}
+    </nav>
+    <div class="space-y-16">
+      {groups.map((g) => (
+        <section id={g.id} aria-labelledby={`${g.id}-title`} class="scroll-mt-8">
+          <h2 id={`${g.id}-title`} class="font-display text-title-lg font-bold text-navy-950">
+            {g.title}
+          </h2>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((i) => (
+              <PhotoTile
+                image={i.data.image}
+                alt={i.data.alt}
+                caption={i.data.title}
+                tone={i.data.tone}
+                position={i.data.position}
+                class="aspect-4/3"
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </Section>
+</PageLayout>

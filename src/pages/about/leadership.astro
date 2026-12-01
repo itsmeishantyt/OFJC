@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import PersonCard from '@/components/ui/PersonCard.astro';
+import Prose from '@/components/ui/Prose.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { getPage } from '@/lib/content';
+import { byOrder } from '@/lib/format';
+import { sectionNav, site } from '@/lib/site';
+
+const message = await getPage('principal-message');
+const people = (await getCollection('leadership')).sort(byOrder);
+const principal = people.find((p) => p.data.group === 'principal');
+const team = people.filter((p) => p.data.group !== 'principal');
+---
+
+<PageLayout
+  title="Leadership"
+  heading="Run by seasoned academicians."
+  description={`The principal, office and governing body of ${site.name}, and a message from the principal.`}
+  lede={`${site.shortName} is managed by the ${site.management}.`}
+  breadcrumbs={[
+    { label: 'About', href: '/about' },
+    { label: 'Leadership', href: '/about/leadership' },
+  ]}
+  sectionNav={{ label: 'About', items: sectionNav.about }}
+>
+  <Section id="principal" labelledby="principal-title">
+    <div class="grid gap-12 lg:grid-cols-[20rem_1fr] lg:gap-20">
+      {principal && (
+        <figure class="self-start">
+          {principal.data.photo && (
+            <Image
+              src={principal.data.photo}
+              alt={`${principal.data.name}, Principal`}
+              widths={[320, 640]}
+              sizes="20rem"
+              class="aspect-4/5 w-full rounded-panel bg-navy-800 object-cover object-top"
+            />
+          )}
+          <figcaption class="mt-5">
+            <span class="block font-display text-title-sm font-bold text-navy-950">
+              {principal.data.name}
+            </span>
+            <span class="block text-body-sm font-semibold text-red-700">{principal.data.role}</span>
+            <span class="block text-body-sm text-muted">
+              {principal.data.credentials.join(', ')}
+            </span>
+          </figcaption>
+        </figure>
+      )}
+      <div>
+        <SectionHeading id="principal-title" eyebrow="Principal's message" title={message.title} />
+        <Prose class="mt-8">
+          <message.Content />
+        </Prose>
+        {principal && (
+          <p class="mt-8 font-display text-body font-bold text-navy-950">
+            {principal.data.name}, Principal
+          </p>
+        )}
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="white" labelledby="team-title">
+    <SectionHeading
+      id="team-title"
+      eyebrow="Governing body & office"
+      title="The people behind OFJC"
+    />
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {team.map((p) => (
+        <PersonCard
+          name={p.data.name}
+          photo={p.data.photo}
+          role={p.data.role}
+          lines={p.data.credentials}
+        />
+      ))}
+    </div>
+  </Section>
+</PageLayout>
