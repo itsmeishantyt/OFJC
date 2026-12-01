@@ -37,62 +37,63 @@ The old site's 30+ thin pages are merged into fewer, fuller pages, and every old
 ├── /terms                          Terms of use (draft)
 └── /404
 ```
+
 \* = depends on answers in the "Needs input" list.
 
 `/sitemap-index.xml` and `/robots.txt` are generated at build time.
 
 ## Old → new URL map (301 redirects in `vercel.json` / Astro `redirects`)
 
-| Old URL | New location |
-|---|---|
-| `/`, `/index.php` | `/` |
-| `/History_and_Philosophy.php` | `/about` |
-| `/Why_OFJC.php` | `/about#why-ofjc` |
-| `/Mission_and_Vision.php` | `/about/vision-mission` |
-| `/College_Administration.php` | `/about/leadership` |
-| `/principals_message.php` | `/about/leadership#principal` |
-| `/Statutory_Permissions.php` | `/about/recognition` |
-| `/Tobacco_Free_Campus.php` | `/about/recognition#tobacco-free` |
-| `/Anti_Ragging_Campus.php` | `/about/recognition#anti-ragging` |
-| `/Streams_and_Subjects.php` | `/academics` |
-| `/Faculty.php` | `/academics/faculty` |
-| `/examinations.php` | `/academics/examinations` |
-| `/continuous_assessment_and_evaluation.php` | `/academics/examinations#assessment` |
-| `/past_results.php` | `/academics/results` |
-| `/admissions.php` | `/admissions` |
-| `/scholarships.php` | `/admissions/scholarships` |
-| `/hostel_facility.php` | `/facilities/hostel` |
-| `/canteen_services.php` | `/facilities#canteen` |
-| `/sports_activities.php` | `/student-life#sports` |
-| `/educational__tours.php` | `/student-life#tours` |
-| `/college_magazine.php` | `/student-life/magazine` |
-| `/the_orient_award.php` | `/student-life/orient-award` |
-| `/expert_guidance.php` | `/student-life/wellness#expert-guidance` |
-| `/career_counselling.php` | `/student-life/wellness#career` |
-| `/Personal_Counselling.php` | `/student-life/wellness#personal` |
-| `/personality_development.php` | `/student-life/wellness#life-skills` |
-| `/active_mentoring.php` | `/student-life/mentors` |
-| `/Guest_and__Invited_Lectures.php` | `/student-life/mentors` |
-| `/photo_gallery.php` | `/gallery` |
-| `/alumni.php` | `/alumni` |
-| `/contact_us.php` | `/contact` |
-| `/detailedNews.php?newsID=*` | `/news` (query strings can't map to individual slugs) |
-| `/downloads/*.pdf` | `/downloads/*.pdf` (same paths kept) |
-| Cells (`#` links, no pages) | Not migrated unless content is provided (see Needs input #23) |
+| Old URL                                     | New location                                                  |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| `/`, `/index.php`                           | `/`                                                           |
+| `/History_and_Philosophy.php`               | `/about`                                                      |
+| `/Why_OFJC.php`                             | `/about#why-ofjc`                                             |
+| `/Mission_and_Vision.php`                   | `/about/vision-mission`                                       |
+| `/College_Administration.php`               | `/about/leadership`                                           |
+| `/principals_message.php`                   | `/about/leadership#principal`                                 |
+| `/Statutory_Permissions.php`                | `/about/recognition`                                          |
+| `/Tobacco_Free_Campus.php`                  | `/about/recognition#tobacco-free`                             |
+| `/Anti_Ragging_Campus.php`                  | `/about/recognition#anti-ragging`                             |
+| `/Streams_and_Subjects.php`                 | `/academics`                                                  |
+| `/Faculty.php`                              | `/academics/faculty`                                          |
+| `/examinations.php`                         | `/academics/examinations`                                     |
+| `/continuous_assessment_and_evaluation.php` | `/academics/examinations#assessment`                          |
+| `/past_results.php`                         | `/academics/results`                                          |
+| `/admissions.php`                           | `/admissions`                                                 |
+| `/scholarships.php`                         | `/admissions/scholarships`                                    |
+| `/hostel_facility.php`                      | `/facilities/hostel`                                          |
+| `/canteen_services.php`                     | `/facilities#canteen`                                         |
+| `/sports_activities.php`                    | `/student-life#sports`                                        |
+| `/educational__tours.php`                   | `/student-life#tours`                                         |
+| `/college_magazine.php`                     | `/student-life/magazine`                                      |
+| `/the_orient_award.php`                     | `/student-life/orient-award`                                  |
+| `/expert_guidance.php`                      | `/student-life/wellness#expert-guidance`                      |
+| `/career_counselling.php`                   | `/student-life/wellness#career`                               |
+| `/Personal_Counselling.php`                 | `/student-life/wellness#personal`                             |
+| `/personality_development.php`              | `/student-life/wellness#life-skills`                          |
+| `/active_mentoring.php`                     | `/student-life/mentors`                                       |
+| `/Guest_and__Invited_Lectures.php`          | `/student-life/mentors`                                       |
+| `/photo_gallery.php`                        | `/gallery`                                                    |
+| `/alumni.php`                               | `/alumni`                                                     |
+| `/contact_us.php`                           | `/contact`                                                    |
+| `/detailedNews.php?newsID=*`                | `/news` (query strings can't map to individual slugs)         |
+| `/downloads/*.pdf`                          | `/downloads/*.pdf` (same paths kept)                          |
+| Cells (`#` links, no pages)                 | Not migrated unless content is provided (see Needs input #23) |
 
 ## How the brief's page list maps
 
-| Brief page | Where |
-|---|---|
-| Home | `/` |
-| About (history, vision/mission, leadership) | `/about`, `/about/vision-mission`, `/about/leadership` |
-| Academics index + program detail | `/academics`, `/academics/[program]` |
-| Departments | `/academics/departments` |
-| Faculty | `/academics/faculty` |
-| Admissions (process, eligibility, fees, dates, FAQs) | `/admissions` |
-| Enroll / Apply | `/admissions/apply` |
-| Campus Life / Facilities | `/facilities`, `/student-life` |
-| Gallery | `/gallery` |
-| News & Events index + detail | `/news`, `/news/[slug]` (events are news items with `type: event`) |
-| Contact | `/contact` |
-| 404, Privacy, Terms | `/404`, `/privacy`, `/terms` |
+| Brief page                                           | Where                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------ |
+| Home                                                 | `/`                                                                |
+| About (history, vision/mission, leadership)          | `/about`, `/about/vision-mission`, `/about/leadership`             |
+| Academics index + program detail                     | `/academics`, `/academics/[program]`                               |
+| Departments                                          | `/academics/departments`                                           |
+| Faculty                                              | `/academics/faculty`                                               |
+| Admissions (process, eligibility, fees, dates, FAQs) | `/admissions`                                                      |
+| Enroll / Apply                                       | `/admissions/apply`                                                |
+| Campus Life / Facilities                             | `/facilities`, `/student-life`                                     |
+| Gallery                                              | `/gallery`                                                         |
+| News & Events index + detail                         | `/news`, `/news/[slug]` (events are news items with `type: event`) |
+| Contact                                              | `/contact`                                                         |
+| 404, Privacy, Terms                                  | `/404`, `/privacy`, `/terms`                                       |
