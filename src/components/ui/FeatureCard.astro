@@ -1,0 +1,39 @@
+---
+import { type Tone, toneMuted, toneSurface } from '@/lib/tones';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  title: string;
+  body: string;
+  icon?: IconName;
+  tone?: Tone;
+  wide?: boolean;
+  headingLevel?: 'h3' | 'h4';
+  class?: string;
+}
+
+const { title, body, icon, tone = 'white', wide = false, headingLevel: H = 'h3', class: className } = Astro.props;
+
+const iconColor: Record<Tone, string> = {
+  navy: 'text-yellow-400',
+  royal: 'text-white',
+  red: 'text-white',
+  yellow: 'text-navy-950',
+  white: 'text-navy-950',
+};
+---
+
+<article
+  class:list={[
+    'flex min-h-55 flex-col rounded-card p-8',
+    toneSurface[tone],
+    wide && 'sm:col-span-2',
+    className,
+  ]}
+>
+  {icon && <Icon name={icon} class={iconColor[tone]} />}
+  <div class:list={['mt-auto', icon && 'pt-10']}>
+    <H class:list={['font-display font-bold', wide ? 'text-title-lg' : 'text-title-sm']}>{title}</H>
+    <p class:list={['mt-2.5 text-body-sm', toneMuted[tone]]}>{body}</p>
+  </div>
+</article>

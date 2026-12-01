@@ -1,0 +1,70 @@
+---
+/**
+ * Rounded photo tile with a caption in the bottom-left corner.
+ * With no image it renders the template's textured colour placeholder.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { tonePlaceholder } from '@/lib/tones';
+
+interface Props {
+  image?: ImageMetadata;
+  alt: string;
+  caption?: string;
+  tone?: keyof typeof tonePlaceholder;
+  position?: 'top' | 'center' | 'bottom';
+  /** Responsive `sizes` hint for the image. */
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const {
+  image,
+  alt,
+  caption,
+  tone = 'navy',
+  position = 'center',
+  sizes = '(min-width: 1024px) 40vw, 100vw',
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+---
+
+<figure
+  class:list={[
+    'relative isolate overflow-hidden rounded-card',
+    image ? 'bg-navy-800 text-white' : ['texture-stripes', tonePlaceholder[tone]],
+    className,
+  ]}
+>
+  {
+    image ? (
+      <Image
+        src={image}
+        alt={alt}
+        widths={[400, 800, image.width].filter((w) => w <= image.width)}
+        sizes={sizes}
+        loading={loading}
+        class:list={[
+          'absolute inset-0 -z-10 size-full object-cover',
+          { top: 'object-top', center: 'object-center', bottom: 'object-bottom' }[position],
+        ]}
+      />
+    ) : (
+      <span class="sr-only">{alt}</span>
+    )
+  }
+  {
+    caption && (
+      <figcaption
+        class:list={[
+          'absolute inset-x-0 bottom-0 p-5 text-body-sm font-semibold',
+          image && 'bg-linear-to-t from-navy-950/80 to-transparent pt-12',
+        ]}
+      >
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

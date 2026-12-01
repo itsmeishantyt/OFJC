@@ -1,0 +1,40 @@
+# "Why OFJC" cards on the homepage, in template order.
+# tone: navy | white | royal | yellow · icon: user | book | flask | trophy | shield | sprout
+- id: faculty
+  order: 1
+  title: Experienced Faculty
+  body: Dedicated teachers who mentor every student towards their goals.
+  icon: user
+  tone: navy
+  wide: true
+- id: curriculum
+  order: 2
+  title: AHSEC Curriculum
+  body: Board-aligned and exam-ready.
+  icon: book
+  tone: white
+- id: labs
+  order: 3
+  title: Modern Labs
+  body: Hands-on science and computing.
+  icon: flask
+  tone: royal
+  demo: true
+- id: beyond
+  order: 4
+  title: Beyond Academics
+  body: Sports, educational tours, the college magazine and cultural events.
+  icon: trophy
+  tone: white
+- id: safe
+  order: 5
+  title: Safe & Inclusive
+  body: Tobacco-free, anti-ragging campus.
+  icon: shield
+  tone: yellow
+- id: holistic
+  order: 6
+  title: Holistic Development
+  body: Scholarships, hostels, counselling.
+  icon: sprout
+  tone: white

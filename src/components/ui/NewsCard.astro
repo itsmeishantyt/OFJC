@@ -1,0 +1,28 @@
+---
+import { formatDate, isoDate } from '@/lib/format';
+import Badge from './Badge.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  date: Date;
+  href: string;
+  featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { title, summary, date, href, featured = false, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<article
+  class:list={[
+    'relative flex min-h-62 flex-col rounded-card p-8 transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-yellow-400',
+    featured ? 'bg-yellow-400 text-navy-950' : 'bg-surface-sunken text-navy-950 hover:bg-line',
+  ]}
+>
+  <Badge as="time" datetime={isoDate(date)} class="self-start">{formatDate(date)}</Badge>
+  <H class="mt-5 font-display text-title-md font-bold">
+    <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">{title}</a>
+  </H>
+  <p class:list={['mt-3 text-body-sm', featured ? 'text-navy-950' : 'text-muted']}>{summary}</p>
+</article>

@@ -1,0 +1,25 @@
+# Students' wellness services (Student Life → Wellness). `id` is the in-page anchor.
+- id: expert-guidance
+  order: 1
+  title: Micro-level expert guidance
+  body: Our team of academic experts has long experience with adolescent students. Because every student's needs differ, we look at them individually and guide each student at that level.
+- id: assessment
+  order: 2
+  title: Continuous assessment
+  body: Periodic tests and examinations run through the year. Students and parents get feedback on the results and on how to overcome any gaps, so students learn from their mistakes before the board exams.
+- id: career
+  order: 3
+  title: Career counselling
+  body: With in-house expertise and visiting experts, we help students choose a career that suits their personality, and explain the pros and cons of different paths.
+- id: personal
+  order: 4
+  title: Personal counselling
+  body: Students face real pressure from family, school and society. We help them cope with emotional and mental stress.
+- id: life-skills
+  order: 5
+  title: Personality development and life skills
+  body: Our annual calendar includes personality development and life-skills programmes, because a student who is emotionally and mentally strong copes better with pressure.
+- id: guest-lectures
+  order: 6
+  title: Guest and invited lectures
+  body: Academicians, intellectuals and professionals from many fields visit to share their professional and life experience with our students.

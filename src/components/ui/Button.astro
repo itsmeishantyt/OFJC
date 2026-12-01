@@ -1,0 +1,68 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { ArrowRight } from '@lucide/astro';
+
+type Variant = 'primary' | 'dark' | 'ghost-dark' | 'outline';
+type Size = 'md' | 'lg';
+
+interface Props {
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+  /** Trailing arrow, as on the template's "Apply for 2026–27 →". */
+  arrow?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  attrs?: HTMLAttributes<'a'> & HTMLAttributes<'button'>;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  arrow = false,
+  type = 'button',
+  class: className,
+  attrs = {},
+} = Astro.props;
+
+const variants: Record<Variant, string> = {
+  primary: 'bg-yellow-400 text-navy-950 hover:bg-white',
+  dark: 'bg-navy-950 text-white hover:bg-navy-800',
+  'ghost-dark': 'border border-white/20 bg-navy-ghost text-white hover:bg-white/15',
+  outline: 'border border-navy-950 text-navy-950 hover:bg-navy-950 hover:text-white',
+};
+
+const sizes: Record<Size, string> = {
+  md: 'h-11 px-6 text-body-sm',
+  lg: 'h-15 px-8 text-body',
+};
+
+const classes = [
+  'inline-flex items-center justify-center gap-2 rounded-button font-display font-bold whitespace-nowrap transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60',
+  variants[variant],
+  sizes[size],
+  className,
+];
+
+const isExternal = href?.startsWith('http');
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class:list={classes}
+      {...(isExternal ? { target: '_blank', rel: 'noopener' } : {})}
+      {...attrs}
+    >
+      <slot />
+      {arrow && <ArrowRight aria-hidden="true" class="size-4" stroke-width={2.25} />}
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...attrs}>
+      <slot />
+      {arrow && <ArrowRight aria-hidden="true" class="size-4" stroke-width={2.25} />}
+    </button>
+  )
+}

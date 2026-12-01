@@ -1,0 +1,92 @@
+---
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { site } from '@/lib/site';
+
+export interface SeoProps {
+  title: string;
+  description?: string;
+  /** Absolute or root-relative path to a 1200×630 image. */
+  ogImage?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+type Props = SeoProps;
+
+const {
+  title,
+  description = site.description,
+  ogImage = '/og-default.png',
+  noindex = false,
+  type = 'website',
+} = Astro.props;
+
+const isHome = Astro.url.pathname === '/';
+const fullTitle = isHome ? `${site.name} | ${site.shortName}, Biswanath Chariali` : `${title} | ${site.shortName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? site.url).toString();
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'HighSchool',
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+  logo: new URL('/favicon.png', site.url).toString(),
+  foundingDate: String(site.established),
+  email: site.contact.email,
+  telephone: site.contact.phones.map((p) => p.tel),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address.street,
+    addressLocality: site.contact.address.locality,
+    addressRegion: site.contact.address.region,
+    postalCode: site.contact.address.postalCode,
+    addressCountry: site.contact.address.country,
+  },
+  sameAs: site.social.map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b0d3b" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-button bg-yellow-400 px-4 py-2 font-semibold text-navy-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

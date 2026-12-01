@@ -1,0 +1,25 @@
+---
+/** Inner-page shell: SEO head, navy page hero, optional section tabs, content. */
+import SubNav from '@/components/layout/SubNav.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import type { NavItem } from '@/lib/site';
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
+
+interface Props extends SeoProps {
+  heading?: string;
+  lede?: string;
+  eyebrow?: string;
+  breadcrumbs: NavItem[];
+  sectionNav?: { label: string; items: NavItem[] };
+}
+
+const { heading, lede, eyebrow, breadcrumbs, sectionNav, ...seo } = Astro.props;
+---
+
+<BaseLayout {...seo}>
+  <PageHero title={heading ?? seo.title} lede={lede} eyebrow={eyebrow} breadcrumbs={breadcrumbs}>
+    <slot name="hero" />
+  </PageHero>
+  {sectionNav && <SubNav label={sectionNav.label} items={sectionNav.items} />}
+  <slot />
+</BaseLayout>

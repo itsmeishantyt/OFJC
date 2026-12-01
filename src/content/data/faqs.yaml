@@ -1,0 +1,46 @@
+# category: admissions | fees | hostel | general
+- id: when
+  order: 1
+  category: admissions
+  question: When do admissions open?
+  answer: Admissions usually open right after the HSLC (SEBA) results, mostly in April or May. If exams or results are delayed, the schedule moves with them. Dates for the current session are posted on the News page.
+- id: how
+  order: 2
+  category: admissions
+  question: How do I apply?
+  answer: Fill in the online application on this website, or collect a paper form from the college office in Kochgaon. You can also download the admission form PDF and bring it to the office.
+- id: subjects
+  order: 3
+  category: admissions
+  question: How many subjects do I choose?
+  answer: Six. English and Alternative English or MIL (Assamese) are compulsory in every stream. Commerce students must also take Accountancy and Business Studies.
+- id: no-classes
+  order: 4
+  category: admissions
+  question: Some subjects say "no classes in college". What does that mean?
+  answer: You may choose these as an optional subject, but the college does not hold classes for them, so you prepare for them on your own.
+- id: documents
+  order: 5
+  category: admissions
+  question: What documents do I need?
+  answer: One self-attested photocopy each of your Class X mark sheet, pass certificate, admit card and board registration certificate, plus a recent passport-size photograph. Bring a caste certificate if applicable, and a migration certificate within one month if you studied under a board other than SEBA.
+- id: instalments
+  order: 6
+  category: fees
+  question: Can fees be paid in instalments?
+  answer: Yes. The annual fee is paid in three instalments, at admission, in November and in January. Online payments carry a 2% surcharge per instalment; offline payments have none.
+- id: ahsec-fees
+  order: 7
+  category: fees
+  question: Do the fees include AHSEC charges?
+  answer: No. AHSEC registration and H.S. examination fees are paid separately.
+- id: hostel-seats
+  order: 8
+  category: hostel
+  question: How are hostel seats allotted?
+  answer: First come, first served. The girls' hostel has 35 seats, half of them for H.S. 1st year students. The boys' hostel has 10 seats for H.S. 1st year students.
+- id: transport
+  order: 9
+  category: general
+  question: How do students reach the campus?
+  answer: The campus is away from the town's bustle but well connected by battery-rickshaw (Tom-Tom) services.

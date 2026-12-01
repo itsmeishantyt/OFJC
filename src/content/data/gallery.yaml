@@ -1,0 +1,114 @@
+# Gallery. Items without `image` render as a branded placeholder tile in `tone`
+# until a real photo is added. Order 1–6 feed the homepage bento in template order.
+- id: campus
+  order: 1
+  title: Campus
+  alt: The single-storey OFJC college buildings among trees in Kochgaon
+  category: campus
+  image: ../../assets/photos/campus.jpg
+  position: bottom
+  tone: navy
+- id: library
+  order: 2
+  title: Library
+  alt: Library (photo coming soon)
+  category: campus
+  tone: royal
+- id: sports
+  order: 3
+  title: Sports
+  alt: Sports (photo coming soon)
+  category: students
+  tone: red
+- id: cultural
+  order: 4
+  title: Cultural
+  alt: Students in traditional Assamese attire at Saraswati Puja 2020
+  category: events
+  image: ../../assets/photos/saraswati-puja-2020.jpg
+  tone: yellow
+- id: computer-lab
+  order: 5
+  title: Computer lab
+  alt: Computer lab (photo coming soon)
+  category: campus
+  tone: navy
+- id: students
+  order: 6
+  title: Students
+  alt: A group of OFJC students in blazers at the college gate
+  category: students
+  image: ../../assets/photos/students-group.jpg
+  tone: royal
+- id: freshers-social-2019
+  order: 7
+  title: Freshers' Social, 2019
+  alt: Students on stage at the Freshers' Social 2019
+  category: events
+  image: ../../assets/photos/freshers-social-2019.jpg
+- id: students-with-dr-rajput
+  order: 8
+  title: Students with Dr. Kishor Singh Rajput
+  alt: Students in mekhela chador with Chief Mentor Dr. Kishor Singh Rajput
+  category: students
+  image: ../../assets/photos/students-with-dr-rajput.jpg
+- id: book-inauguration
+  order: 9
+  title: Inauguration of a book by Chimpi Borah
+  alt: Guests release a book written by OFJC student Chimpi Borah
+  category: events
+  image: ../../assets/photos/book-inauguration.jpg
+- id: essay-competition-winner
+  order: 10
+  title: Shrutilekha Sharma, 3rd prize, All Assam essay competition
+  alt: Student Shrutilekha Sharma receiving her essay competition prize
+  category: events
+  image: ../../assets/photos/essay-competition-winner.jpg
+- id: educational-tour
+  order: 11
+  title: Educational tour
+  alt: OFJC students on an educational tour in winter jackets
+  category: tours
+  image: ../../assets/photos/educational-tour.jpg
+- id: haflong-tour-2018
+  order: 12
+  title: Haflong educational tour, 2018
+  alt: Students sitting on rocks during the Haflong tour
+  category: tours
+  image: ../../assets/photos/haflong-tour-2018.jpg
+- id: mumbai-goa-tour-2019
+  order: 13
+  title: Mumbai & Goa tour, 2019
+  alt: Students in front of the Basilica of Bom Jesus, Goa
+  category: tours
+  image: ../../assets/photos/mumbai-goa-tour-2019.jpg
+- id: mumbai-goa-tour-2019-group
+  order: 14
+  title: Mumbai & Goa tour, 2019
+  alt: Students posing outside a heritage building in Mumbai
+  category: tours
+  image: ../../assets/photos/mumbai-goa-tour-2019-group.jpg
+- id: shillong-tour-2019
+  order: 15
+  title: Shillong tour, 2019
+  alt: Students on the educational tour to Shillong
+  category: tours
+  image: ../../assets/photos/shillong-tour-2019.jpg
+- id: darjeeling-gangtok-tour-2011
+  order: 16
+  title: Darjeeling & Gangtok tour, 2011
+  alt: Students and teachers on the Darjeeling–Gangtok tour
+  category: tours
+  image: ../../assets/photos/darjeeling-gangtok-tour-2011.jpg
+- id: hostel-building
+  order: 17
+  title: Hostel building
+  alt: The three-storey RCC hostel building
+  category: hostel
+  image: ../../assets/photos/hostel-building.jpg
+- id: hostel-corridor
+  order: 18
+  title: Hostel corridor
+  alt: A tiled hostel corridor with blue walls
+  category: hostel
+  image: ../../assets/photos/hostel-corridor.jpg

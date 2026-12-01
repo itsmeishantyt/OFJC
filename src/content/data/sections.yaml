@@ -1,0 +1,37 @@
+# Homepage copy, in template order. `accent` is appended to `title` in the accent colour.
+hero:
+  eyebrow: Welcome to OFJC · Excellence Per Se
+  title: Where serene learning meets
+  accent: ambitious futures.
+  body: The first private junior college in Biswanath District, nurturing scholars in Arts, Science and Commerce since 2004.
+  primary: { label: Apply for 2026–27, href: /admissions/apply }
+  secondary: { label: About OFJC, href: /about }
+
+about:
+  eyebrow: About the school
+  title: A calm campus, a confident future.
+  body: Founded in 2004 on the belief that students learn best when they feel safe, seen and challenged. Our alumni include chartered accountants, professors and researchers.
+  primary: { label: Learn more about our story, href: /about }
+
+pathways:
+  title: Three pathways. One commitment to excellence.
+  notes:
+    - Classes IX–X · Foundation
+    - Classes XI–XII · Specialisation
+
+why:
+  eyebrow: Why OFJC
+  title: The school families return to, generation after generation.
+
+news:
+  title: Latest from campus
+  primary: { label: View all, href: /news }
+
+cta:
+  eyebrow: Admissions open · 2026–27
+  title: Begin a journey that lasts a lifetime.
+  primary: { label: Start Enquiry, href: /admissions/apply }
+  secondary: { label: Talk to Admissions, href: 'tel:+919435183808' }
+
+gallery:
+  title: A glimpse of life at OFJC.

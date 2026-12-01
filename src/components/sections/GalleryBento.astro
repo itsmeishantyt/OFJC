@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+import PhotoTile from '@/components/ui/PhotoTile.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+interface Props {
+  copy: CollectionEntry<'sections'>['data'];
+  /** First six gallery items, in template order. */
+  items: CollectionEntry<'gallery'>[];
+}
+
+const { copy, items } = Astro.props;
+
+/** Template layout: big tile, four small tiles, wide tile underneath. */
+const span = ['sm:col-span-2 sm:row-span-2', '', '', '', '', 'sm:col-span-2'];
+---
+
+<section aria-labelledby="gallery-title" class="bg-surface pb-section">
+  <div class="container-site">
+    <SectionHeading id="gallery-title" title={copy.title} width="wide">
+      {copy.primary && <Button slot="action" href={copy.primary.href} variant="outline" arrow>{copy.primary.label}</Button>}
+    </SectionHeading>
+    <div class="mt-12 grid auto-rows-(--spacing-tile) gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        items.map((item, i) => (
+          <PhotoTile
+            image={item.data.image}
+            alt={item.data.alt}
+            caption={item.data.title}
+            tone={item.data.tone}
+            position={item.data.position}
+            class={span[i]}
+            sizes={i === 0 || i === 5 ? '(min-width: 1024px) 600px, 100vw' : '(min-width: 1024px) 300px, 50vw'}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

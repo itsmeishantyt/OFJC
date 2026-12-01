@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '@/components/ui/Button.astro';
+import PhotoTile from '@/components/ui/PhotoTile.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { site } from '@/lib/site';
+
+interface Props {
+  copy: CollectionEntry<'sections'>['data'];
+  campus?: CollectionEntry<'gallery'>;
+  students?: CollectionEntry<'gallery'>;
+}
+
+const { copy, campus, students } = Astro.props;
+---
+
+<section aria-labelledby="about-title" class="bg-surface pt-section pb-section lg:pt-32">
+  <div class="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-21">
+    <div>
+      <SectionHeading id="about-title" eyebrow={copy.eyebrow} title={copy.title} />
+      {copy.body && <p class="mt-8 max-w-xl text-body text-muted">{copy.body}</p>}
+      {
+        copy.primary && (
+          <Button href={copy.primary.href} variant="dark" arrow class="mt-8 h-13">
+            {copy.primary.label}
+          </Button>
+        )
+      }
+    </div>
+
+    <div class="grid grid-cols-2 grid-rows-[repeat(2,var(--spacing-tile-sm))] gap-4">
+      <PhotoTile
+        image={campus?.data.image}
+        alt={campus?.data.alt ?? 'Campus'}
+        caption="Campus"
+        tone="navy"
+        position={campus?.data.position}
+        class="row-span-2"
+        sizes="(min-width: 1024px) 280px, 50vw"
+      />
+      <div class="flex flex-col justify-between rounded-card bg-yellow-400 p-6">
+        <p class="eyebrow text-micro text-navy-950">Established</p>
+        <p class="font-display text-display-md font-black text-navy-950">{site.established}</p>
+      </div>
+      <PhotoTile
+        image={students?.data.image}
+        alt={students?.data.alt ?? 'Students'}
+        caption="Students"
+        tone="royal"
+        sizes="(min-width: 1024px) 280px, 50vw"
+      />
+    </div>
+  </div>
+</section>

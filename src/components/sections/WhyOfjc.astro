@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+interface Props {
+  copy: CollectionEntry<'sections'>['data'];
+  highlights: CollectionEntry<'highlights'>[];
+}
+
+const { copy, highlights } = Astro.props;
+---
+
+<section aria-labelledby="why-title" class="bg-surface py-section">
+  <div class="container-site">
+    <SectionHeading id="why-title" eyebrow={copy.eyebrow} title={copy.title} class="max-w-3xl" />
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        highlights.map((h) => (
+          <FeatureCard title={h.data.title} body={h.data.body} icon={h.data.icon} tone={h.data.tone} wide={h.data.wide} />
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+# Faculty (from the old site, unchanged since 2021 per the client).
+# `department` must match an id in departments.yaml. Photos are optional.
+- id: madhurima-sharma-goswami
+  name: Madhurima Sharma Goswami
+  department: english
+  qualifications: M.A. (English), B.Ed., G.U.
+  photo: ../../assets/people/faculty/madhurima-sharma-goswami.jpg
+  order: 1
+- id: panchami-gowala
+  name: Panchami Gowala
+  department: english
+  qualifications: M.A. (English), T.U.; B.Ed., G.U.
+  photo: ../../assets/people/faculty/panchami-gowala.jpg
+  order: 2
+- id: bharati-borah
+  name: Bharati Borah
+  department: assamese
+  qualifications: M.A. (Assamese), G.U.
+  photo: ../../assets/people/faculty/bharati-borah.jpg
+  order: 3
+- id: manoj-hazarika
+  name: Manoj Hazarika
+  department: education
+  qualifications: M.A. (Education), B.Ed., G.U.
+  photo: ../../assets/people/faculty/manoj-hazarika.jpg
+  order: 4
+- id: sanjoy-saikia
+  name: Sanjoy Saikia
+  department: political-science
+  qualifications: M.A. (Political Science), B.Ed., G.U.
+  photo: ../../assets/people/faculty/sanjoy-saikia.jpg
+  order: 5
+- id: meena-devi
+  name: Meena Devi
+  department: philosophy
+  role: Principal
+  qualifications: M.A. (Philosophy), G.U.; PGDRD (IGNOU)
+  photo: ../../assets/people/faculty/meena-devi.jpg
+  order: 6
+- id: kalyani-das
+  name: Kalyani Das
+  department: geography
+  qualifications: M.A. (Geography), USTM, Meghalaya
+  photo: ../../assets/people/faculty/kalyani-das.jpg
+  order: 7
+- id: manisha-bhattarai
+  name: Manisha Bhattarai
+  department: sociology
+  qualifications: M.A. (Sociology), G.U.
+  photo: ../../assets/people/faculty/manisha-bhattarai.jpg
+  order: 8
+- id: ashim-hazarika
+  name: Ashim Hazarika
+  department: economics
+  qualifications: M.A. (Economics), Assam University; B.Ed., G.U.
+  photo: ../../assets/people/faculty/ashim-hazarika.jpg
+  order: 9
+- id: pubali-devi
+  name: Pubali Devi
+  department: mathematics
+  qualifications: M.Sc. (Mathematics), B.Ed., G.U.
+  photo: ../../assets/people/faculty/pubali-devi.jpg
+  order: 10
+- id: pranju-borah
+  name: Pranju Borah
+  department: accountancy
+  qualifications: M.Com. (Accountancy), G.U.
+  photo: ../../assets/people/faculty/pranju-borah.jpg
+  order: 11
+- id: minakshee-sharma
+  name: Minakshee Sharma
+  department: accountancy
+  qualifications: M.Com. (Accountancy), G.U.
+  photo: ../../assets/people/faculty/minakshee-sharma.jpg
+  order: 12
+- id: bhargabjyoti-kashyap
+  name: Bhargabjyoti Kashyap
+  department: finance
+  qualifications: M.Com. (Management), G.U.
+  photo: ../../assets/people/faculty/bhargabjyoti-kashyap.jpg
+  order: 13

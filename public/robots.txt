@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admissions/apply/success
+
+Sitemap: https://www.orientflower.in/sitemap-index.xml

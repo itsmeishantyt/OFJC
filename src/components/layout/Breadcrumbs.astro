@@ -1,0 +1,40 @@
+---
+import type { NavItem } from '@/lib/site';
+import { site } from '@/lib/site';
+
+interface Props {
+  items: NavItem[];
+}
+
+const { items } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...items];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    item: new URL(item.href, site.url).toString(),
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-on-dark-muted">
+    {
+      trail.map((item, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {i === trail.length - 1 ? (
+            <span aria-current="page" class="text-white">{item.label}</span>
+          ) : (
+            <a href={item.href} class="hover:text-yellow-400">{item.label}</a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -1,0 +1,48 @@
+---
+/** Circular portrait; falls back to initials on the textured navy circle. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  name: string;
+  photo?: ImageMetadata;
+  size?: 'md' | 'lg' | 'xl';
+  class?: string;
+}
+
+const { name, photo, size = 'lg', class: className } = Astro.props;
+
+const sizes = { md: 'size-16', lg: 'size-22', xl: 'size-32' } as const;
+const px = { md: 64, lg: 88, xl: 128 } as const;
+
+const initials = name
+  .replace(/^(Dr|Prof|Shri|Mrs?|Ms)\.?\s+/i, '')
+  .split(/\s+/)
+  .map((part) => part[0])
+  .slice(0, 2)
+  .join('');
+---
+
+{
+  photo ? (
+    <Image
+      src={photo}
+      alt=""
+      width={px[size]}
+      height={px[size]}
+      densities={[1, 2]}
+      class:list={['shrink-0 rounded-full bg-navy-800 object-cover object-top', sizes[size], className]}
+    />
+  ) : (
+    <span
+      aria-hidden="true"
+      class:list={[
+        'texture-stripes grid shrink-0 place-items-center rounded-full bg-navy-800 font-display text-title-sm font-bold text-white',
+        sizes[size],
+        className,
+      ]}
+    >
+      {initials}
+    </span>
+  )
+}

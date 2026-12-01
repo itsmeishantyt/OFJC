@@ -1,0 +1,24 @@
+---
+import StatItem from '@/components/ui/StatItem.astro';
+import { site } from '@/lib/site';
+
+/** 2×2 on mobile, 4-up on desktop, hairline dividers between cells. */
+const dividers = (i: number) => [
+  'border-line',
+  i % 2 === 0 && 'border-r',
+  i < 2 && 'border-b lg:border-b-0',
+  i < site.stats.length - 1 && 'lg:border-r',
+];
+---
+
+<div class="relative z-10 -mt-13">
+  <div class="container-site">
+    <dl class="grid grid-cols-2 overflow-hidden rounded-card bg-white shadow-float lg:grid-cols-4">
+      {
+        site.stats.map((s, i) => (
+          <StatItem value={s.value} suffix={s.suffix} label={s.label} class:list={dividers(i)} />
+        ))
+      }
+    </dl>
+  </div>
+</div>

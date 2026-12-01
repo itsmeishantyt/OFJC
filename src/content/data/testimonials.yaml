@@ -1,0 +1,7 @@
+# DEMO: the template's testimonial. Replace with a real quote given with consent.
+- id: rupali-borah
+  quote: The faculty at OFJC genuinely cares.
+  highlight: genuinely cares.
+  name: Rupali Borah
+  role: Parent of a Class XII student
+  demo: true

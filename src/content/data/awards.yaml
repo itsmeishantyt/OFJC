@@ -1,0 +1,17 @@
+# The Orient Award, newest first.
+- id: '2020'
+  year: 2020
+  recipient: Prof. Prabhat Ch. Gogoi
+  citation: A distinguished academician and academic administrator.
+  images:
+    - src: ../../assets/award/prabhat-ch-gogoi-2020.jpg
+      alt: Newspaper clipping on The Orient Award 2020 to Prof. Prabhat Ch. Gogoi
+- id: '2019'
+  year: 2019
+  recipient: Shri Indra Prasad Saikia
+  citation: A noted litterateur of the state.
+  images:
+    - src: ../../assets/award/indra-prasad-saikia-2019.jpg
+      alt: Shri Indra Prasad Saikia receiving The Orient Award 2019
+    - src: ../../assets/award/clipping-2019.jpg
+      alt: Newspaper clipping on The Orient Award 2019

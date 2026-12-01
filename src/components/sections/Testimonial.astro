@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Avatar from '@/components/ui/Avatar.astro';
+
+interface Props {
+  item: CollectionEntry<'testimonials'>;
+}
+
+const { quote, highlight, name, role, photo } = Astro.props.item.data;
+
+const [before, after] = highlight && quote.includes(highlight) ? quote.split(highlight) : [quote, ''];
+---
+
+<section aria-label="What families say" class="bg-surface py-section">
+  <figure class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <blockquote class="font-display text-display-lg font-extrabold text-navy-950">
+      <p>
+        “{before}{highlight && <span class="text-red-600">{highlight}</span>}{after}”
+      </p>
+    </blockquote>
+    <figcaption class="flex items-center gap-5">
+      <Avatar name={name} photo={photo} />
+      <span>
+        <span class="block font-display text-body font-bold text-navy-950">{name}</span>
+        <span class="block max-w-40 text-body-sm text-muted">{role}</span>
+      </span>
+    </figcaption>
+  </figure>
+</section>

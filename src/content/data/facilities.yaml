@@ -1,0 +1,40 @@
+- id: girls-hostel
+  order: 1
+  title: Girls' hostel
+  summary: Sanjukta Girls' Hostel is the college's own RCC building, with CCTV, guards and a resident warden.
+  details:
+    - 35 seats; half are reserved for H.S. 1st year students
+    - Seats allotted first come, first served
+  image: ../../assets/photos/hostel-building.jpg
+  href: /facilities/hostel
+- id: boys-hostel
+  order: 2
+  title: Boys' hostel
+  summary: An Assam-type building owned by the college, with CCTV, guards and a resident warden.
+  details:
+    - 10 seats for H.S. 1st year students
+    - Seats allotted first come, first served
+  image: ../../assets/photos/hostel-corridor.jpg
+  href: /facilities/hostel
+- id: canteen
+  order: 3
+  title: Canteen
+  summary: Hygienic, healthy food for students and staff at reasonable rates.
+  tone: red
+- id: transport
+  order: 4
+  title: Easy connectivity
+  summary: The campus is away from the town's bustle and well connected by battery-rickshaw (Tom-Tom) services.
+  tone: yellow
+- id: library
+  order: 5
+  title: Library
+  summary: A reading space with reference books for every stream.
+  tone: royal
+  demo: true
+- id: labs
+  order: 6
+  title: Science & computer labs
+  summary: Hands-on practical work for the Science stream and computing.
+  tone: navy
+  demo: true

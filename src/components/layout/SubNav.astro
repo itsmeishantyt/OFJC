@@ -1,0 +1,30 @@
+---
+/** Section tabs shown under the page hero (e.g. About → Our story · Leadership …). */
+import type { NavItem } from '@/lib/site';
+
+interface Props {
+  items: NavItem[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<nav aria-label={label} class="border-b border-line bg-white">
+  <ul class="container-site flex gap-1 overflow-x-auto">
+    {
+      items.map((item) => (
+        <li class="shrink-0">
+          <a
+            href={item.href}
+            aria-current={path === item.href ? 'page' : undefined}
+            class="block border-b-3 border-transparent px-3 py-4 text-body-sm font-semibold text-muted transition-colors hover:text-navy-950 aria-[current=page]:border-yellow-400 aria-[current=page]:text-navy-950"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

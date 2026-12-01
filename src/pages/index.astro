@@ -1,80 +1,42 @@
 ---
-// Temporary Phase 2 page: previews the design tokens for approval.
-// Replaced by the real homepage in Phase 3.
-import '../styles/global.css';
+import { getCollection, getEntry } from 'astro:content';
+import AboutIntro from '@/components/sections/AboutIntro.astro';
+import AdmissionsCta from '@/components/sections/AdmissionsCta.astro';
+import GalleryBento from '@/components/sections/GalleryBento.astro';
+import Hero from '@/components/sections/Hero.astro';
+import LatestNews from '@/components/sections/LatestNews.astro';
+import Pathways from '@/components/sections/Pathways.astro';
+import StatsBar from '@/components/sections/StatsBar.astro';
+import Testimonial from '@/components/sections/Testimonial.astro';
+import WhyOfjc from '@/components/sections/WhyOfjc.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getSection } from '@/lib/content';
+import { byOrder } from '@/lib/format';
 
-const swatches = [
-  { name: 'navy-950', cls: 'bg-navy-950' },
-  { name: 'navy-900', cls: 'bg-navy-900' },
-  { name: 'navy-800', cls: 'bg-navy-800' },
-  { name: 'royal-600', cls: 'bg-royal-600' },
-  { name: 'yellow-400', cls: 'bg-yellow-400' },
-  { name: 'red-600', cls: 'bg-red-600' },
-  { name: 'surface', cls: 'bg-surface' },
-  { name: 'surface-sunken', cls: 'bg-surface-sunken' },
-  { name: 'line', cls: 'bg-line' },
-  { name: 'muted', cls: 'bg-muted' },
-];
+const [hero, about, pathways, why, news, cta, gallery] = await Promise.all(
+  (['hero', 'about', 'pathways', 'why', 'news', 'cta', 'gallery'] as const).map(getSection),
+);
+
+const streams = (await getCollection('programs', (p) => p.data.order <= 3)).sort(byOrder);
+const highlights = (await getCollection('highlights')).sort(byOrder);
+const latest = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3)
+  .reverse();
+const testimonial = (await getCollection('testimonials'))[0];
+const galleryItems = (await getCollection('gallery')).sort(byOrder).slice(0, 6);
+const campus = await getEntry('gallery', 'campus');
+const students = await getEntry('gallery', 'students');
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>OFJC design tokens</title>
-  </head>
-  <body>
-    <header class="texture-stripes bg-navy-950 py-section text-white">
-      <div class="container-site">
-        <p class="eyebrow text-yellow-400">Design tokens · Phase 2</p>
-        <h1 class="font-display text-display-xl font-black">
-          Where serene learning meets <span class="text-yellow-400">ambitious futures.</span>
-        </h1>
-        <p class="mt-6 max-w-xl text-body-lg text-on-dark-muted">
-          Lede in Inter 20/1.55, on-dark-muted on navy-950.
-        </p>
-      </div>
-    </header>
-
-    <main class="container-site space-y-16 py-section">
-      <section>
-        <h2 class="font-display text-display-lg font-extrabold">Colour</h2>
-        <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {
-            swatches.map((s) => (
-              <li class="overflow-hidden rounded-card border border-line bg-white">
-                <div class={`h-24 ${s.cls}`} />
-                <p class="p-3 text-caption font-semibold">{s.name}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="space-y-4">
-        <h2 class="font-display text-display-lg font-extrabold">Type</h2>
-        <p class="font-display text-stat font-extrabold">22<span class="text-yellow-400">+</span></p>
-        <p class="font-display text-display-md font-black">Commerce</p>
-        <p class="font-display text-title-lg font-bold">Experienced Faculty</p>
-        <p class="font-display text-title-md font-bold">Easy Connectivity to OFJC via Tom-Tom service</p>
-        <p class="font-display text-title-sm font-bold">AHSEC Curriculum</p>
-        <p class="max-w-2xl text-body text-muted">
-          Body 18/1.7 in muted. Founded in 2004, the first private junior college in Biswanath district.
-        </p>
-        <p class="eyebrow text-red-700">About the school</p>
-      </section>
-
-      <section>
-        <h2 class="font-display text-display-lg font-extrabold">Radii and shadows</h2>
-        <div class="mt-8 flex flex-wrap items-center gap-6">
-          <span class="rounded-badge bg-navy-950 px-3 py-1 text-micro font-semibold text-white">12 Mar 2026</span>
-          <span class="rounded-full bg-red-600 px-4 py-1.5 text-caption font-bold text-white">Admissions open</span>
-          <span class="rounded-button bg-yellow-400 px-8 py-4 font-display font-bold">Apply Now</span>
-          <span class="rounded-card bg-white p-8 shadow-float">rounded-card + shadow-float</span>
-          <span class="rounded-panel bg-red-600 p-8 text-white">rounded-panel</span>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Home">
+  <Hero copy={hero} />
+  <StatsBar />
+  <AboutIntro copy={about} campus={campus} students={students} />
+  <Pathways copy={pathways} programs={streams} />
+  <WhyOfjc copy={why} highlights={highlights} />
+  <LatestNews copy={news} items={latest} />
+  {testimonial && <Testimonial item={testimonial} />}
+  <AdmissionsCta copy={cta} />
+  <GalleryBento copy={gallery} items={galleryItems} />
+</BaseLayout>

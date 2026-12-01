@@ -1,0 +1,31 @@
+---
+/** Full-width page section with the standard vertical rhythm. */
+type Tone = 'surface' | 'white' | 'navy';
+
+interface Props {
+  tone?: Tone;
+  id?: string;
+  labelledby?: string;
+  /** Drop top padding when the previous block already provides space. */
+  flushTop?: boolean;
+  class?: string;
+}
+
+const { tone = 'surface', id, labelledby, flushTop = false, class: className } = Astro.props;
+
+const tones: Record<Tone, string> = {
+  surface: 'bg-surface',
+  white: 'bg-white',
+  navy: 'bg-navy-950 text-white',
+};
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  class:list={[tones[tone], flushTop ? 'pb-section' : 'py-section', className]}
+>
+  <div class="container-site">
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** Heading level; section headings are h2 by default. */
+  level?: 'h1' | 'h2';
+  tone?: 'light' | 'dark';
+  /** `wide` lets a short heading run on one line, as in the gallery. */
+  width?: 'narrow' | 'wide';
+  id?: string;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  level: Tag = 'h2',
+  tone = 'light',
+  width = 'narrow',
+  id,
+  class: className,
+} = Astro.props;
+const hasAction = Astro.slots.has('action');
+---
+
+<div
+  class:list={[
+    hasAction && 'flex flex-wrap items-end justify-between gap-6',
+    className,
+  ]}
+>
+  <div class:list={[width === 'narrow' ? 'max-w-3xl' : 'max-w-5xl']}>
+    {eyebrow && <Eyebrow class="mb-4">{eyebrow}</Eyebrow>}
+    <Tag
+      id={id}
+      class:list={[
+        'font-display text-display-lg font-extrabold text-pretty',
+        tone === 'dark' ? 'text-white' : 'text-navy-950',
+      ]}
+    >
+      {title}
+    </Tag>
+  </div>
+  {hasAction && <slot name="action" />}
+</div>

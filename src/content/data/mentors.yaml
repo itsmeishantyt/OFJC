@@ -1,0 +1,105 @@
+# Guest lecturers and mentors.
+- id: ig-singh
+  order: 1
+  name: Prof. I.G. Singh
+  affiliation: ['HoD, English & Cultural Studies', 'Manipur University']
+  summary: Delivered an online lecture on English language comprehension and the importance of vocabulary in June 2020.
+  quote: Education is what survives when what has been learned has been forgotten.
+  quoteBy: B.F. Skinner
+  photo: ../../assets/people/mentors/ig-singh.jpg
+- id: jayanta-krishna-sharma
+  order: 2
+  name: Prof. Jayanta Krishna Sharma
+  affiliation: [Gauhati University]
+  summary: Delivered an online lecture to OFJC students.
+  quote: Education breeds confidence. Confidence breeds hope. Hope breeds peace.
+  quoteBy: Confucius
+  photo: ../../assets/people/mentors/jayanta-krishna-sharma.jpg
+- id: biju-thapalia
+  order: 3
+  name: Prof. Biju Thapalia
+  affiliation: ['Dean, School of Management', 'Purbanchal University, Nepal']
+  summary: Lectured on career prospects after the Covid-19 pandemic in May 2020.
+  quote: The whole purpose of education is to turn mirrors into windows.
+  quoteBy: Sydney J. Harris
+  photo: ../../assets/people/mentors/biju-thapalia.jpg
+- id: biswajit-ghose
+  order: 4
+  name: Prof. Biswajit Ghose
+  affiliation: [Tezpur University]
+  summary: Delivered a lecture to the students of OFJC.
+  quote: Education's purpose is to replace an empty mind with an open one.
+  quoteBy: Malcolm Forbes
+  photo: ../../assets/people/mentors/biswajit-ghose.jpg
+- id: jogen-kalita
+  order: 5
+  name: Dr. Jogen Kalita
+  affiliation: [Gauhati University]
+  summary: Delivered a lecture to the students of OFJC.
+  quote: Education is the key that unlocks the golden door to freedom.
+  quoteBy: George W. Carver
+  photo: ../../assets/people/mentors/jogen-kalita.jpg
+- id: mridul-dutta
+  order: 6
+  name: Prof. Mridul Dutta
+  affiliation: [Tezpur University]
+  summary: Delivered a lecture to the students of OFJC.
+  quote: Education is not preparation for life; education is life itself.
+  quoteBy: John Dewey
+  photo: ../../assets/people/mentors/mridul-dutta.jpg
+- id: nabin-sharma
+  order: 7
+  name: Prof. Nabin Sharma
+  affiliation: [Tezpur University]
+  summary: Delivered a lecture to the students of OFJC.
+  quote: The aim of education is the knowledge, not of facts, but of values.
+  quoteBy: William S. Burroughs
+  photo: ../../assets/people/mentors/nabin-sharma.jpg
+- id: anjali-sarmah
+  order: 8
+  name: Dr. Anjali Sarmah
+  affiliation: ['M.Sc., M.Ed., Ph.D.', 'HoD, Education, Tezpur University']
+  summary: Mentored OFJC students on academic excellence.
+  quote: Intelligence plus character, that is the goal of true education.
+  quoteBy: Martin Luther King Jr.
+  photo: ../../assets/people/mentors/anjali-sarmah.jpg
+- id: manash-saikia
+  order: 9
+  name: Manash Saikia
+  affiliation: [Alumnus, IIM]
+  summary: Delivered a lecture to the students of OFJC.
+  quote: A child without education is like a bird without wings.
+  quoteBy: Tibetan proverb
+  photo: ../../assets/people/mentors/manash-saikia.jpg
+- id: raju-boro
+  order: 10
+  name: Prof. Raju Boro
+  affiliation: [Dept. of Assamese, Biswanath College]
+  summary: Addressed OFJC students on Freshers' Day.
+  quote: A child without education is like a bird without wings.
+  quoteBy: Tibetan proverb
+  photo: ../../assets/people/mentors/raju-boro.jpg
+- id: bikash-rawat
+  order: 11
+  name: Bikash Rawat
+  affiliation: [Deputy General Manager (Consulting), London]
+  summary: Delivered an online lecture from the United Kingdom in May 2020.
+  quote: It is better to know some of the questions than all of the answers.
+  quoteBy: James Thurber
+  photo: ../../assets/people/mentors/bikash-rawat.jpg
+- id: anil-k-bhatia
+  order: 12
+  name: Anil K. Bhatia
+  affiliation: [Asst. Registrar (Academics), 'HoD, School of Sciences']
+  summary: Delivered a lecture on career counselling.
+  quote: The great difficulty in education is to get experience out of ideas.
+  quoteBy: George Santayana
+  photo: ../../assets/people/mentors/anil-k-bhatia.jpg
+- id: bhavini-rawat
+  order: 13
+  name: Bhavini Rawat
+  affiliation: ['Manager, Air Products', United Kingdom]
+  summary: Delivered an online lecture from London in May 2020.
+  quote: Live as if you were to die tomorrow. Learn as if you were to live forever.
+  quoteBy: Mahatma Gandhi
+  photo: ../../assets/people/mentors/bhavini-rawat.jpg

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '@/assets/logo.png';
+import { site } from '@/lib/site';
+
+interface Props {
+  variant?: 'header' | 'footer';
+}
+
+const { variant = 'header' } = Astro.props;
+const isHeader = variant === 'header';
+const size = isHeader ? 56 : 84;
+---
+
+<a href="/" class="group flex items-center gap-4" aria-label={`${site.name}, home`}>
+  <Image
+    src={emblem}
+    alt=""
+    width={size}
+    height={size}
+    densities={[1, 2]}
+    loading={isHeader ? 'eager' : 'lazy'}
+    class:list={['shrink-0 rounded-full', isHeader ? 'size-14' : 'size-21']}
+  />
+  {
+    isHeader ? (
+      <span class="flex flex-col leading-tight">
+        <span class="font-display text-title-sm font-black text-white">{site.shortName}</span>
+        <span class="hidden text-caption text-on-dark-muted sm:block">{site.name}</span>
+      </span>
+    ) : (
+      <span class="max-w-44 font-display text-body-sm leading-snug font-bold text-white">{site.name}</span>
+    )
+  }
+</a>

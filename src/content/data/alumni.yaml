@@ -1,0 +1,48 @@
+- id: priya-agarwal
+  order: 1
+  name: Priya Agarwal
+  position: Chartered Accountant
+  bio: A registered Chartered Accountant.
+  photo: ../../assets/people/alumni/priya-agarwal.jpg
+- id: riju-chetry
+  order: 2
+  name: Dr. Riju Chetry
+  position: Assistant Professor of Sociology, Royal Global University
+  bio: M.A. in Sociology from Gauhati University and Ph.D. from Tezpur University.
+  photo: ../../assets/people/alumni/riju-chetry.jpg
+- id: mrinal-ghosh
+  order: 3
+  name: Dr. Mrinal Ghosh
+  position: Assistant Professor of Accountancy, Gargaon College, Nazira
+  bio: M.Com. and Ph.D. from Gauhati University; qualified UGC JRF.
+  photo: ../../assets/people/alumni/mrinal-ghosh.jpg
+- id: punam-murarka
+  order: 4
+  name: Punam Murarka
+  position: MBA, Royal Global University
+  bio: M.Com. from Gauhati University and MBA from Royal Global University, Guwahati.
+  photo: ../../assets/people/alumni/punam-murarka.jpg
+- id: poonam-agarwal
+  order: 5
+  name: Poonam Agarwal
+  position: Articled Assistant (CA)
+  bio: M.Com. from Gauhati University; now an Articled Assistant (CA).
+  photo: ../../assets/people/alumni/poonam-agarwal.jpg
+- id: silpisikha-baruah
+  order: 6
+  name: Silpisikha Baruah
+  position: Assistant Professor of History, Lanka College
+  bio: B.A. (Hons) in History from Cotton College; M.A. and M.Phil. from JNU, New Delhi, where she is pursuing her doctorate.
+  photo: ../../assets/people/alumni/silpisikha-baruah.jpg
+- id: papori-saikia
+  order: 7
+  name: Papori Saikia
+  position: Intern, Indialogue Foundation & National Human Rights Commission
+  bio: B.A. (Hons) in Political Science from Cotton College; M.A. and M.Phil. from Hyderabad University; pursuing a Ph.D. at IIT Mandi.
+  photo: ../../assets/people/alumni/papori-saikia.jpg
+- id: anamika-adhikari
+  order: 8
+  name: Anamika Adhikari
+  position: Assistant Professor of Political Science, Majuli College
+  bio: M.A. in Political Science from Gauhati University and M.Phil. from NEHU, Shillong.
+  photo: ../../assets/people/alumni/anamika-adhikari.jpg

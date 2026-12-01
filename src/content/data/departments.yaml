@@ -1,0 +1,12 @@
+# Departments. `programs` lists the program ids (src/content/programs/*.md) each department teaches.
+english: { name: English, order: 1, programs: [arts, commerce, science] }
+assamese: { name: Assamese, order: 2, programs: [arts, commerce, science] }
+education: { name: Education, order: 3, programs: [arts] }
+political-science: { name: Political Science, order: 4, programs: [arts] }
+philosophy: { name: Logic & Philosophy, order: 5, programs: [arts] }
+geography: { name: Geography, order: 6, programs: [arts] }
+sociology: { name: Sociology, order: 7, programs: [arts] }
+economics: { name: Economics, order: 8, programs: [arts, commerce] }
+mathematics: { name: Mathematics & BMS, order: 9, programs: [arts, commerce, science] }
+accountancy: { name: Accountancy, order: 10, programs: [commerce] }
+finance: { name: Finance, order: 11, programs: [commerce] }

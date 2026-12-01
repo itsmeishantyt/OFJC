@@ -1,0 +1,25 @@
+---
+/** Maps content-level icon names to Lucide icons (1.75 stroke, as in the template). */
+import { BookOpen, FlaskConical, ShieldCheck, Sprout, Trophy, User } from '@lucide/astro';
+
+const icons = {
+  user: User,
+  book: BookOpen,
+  flask: FlaskConical,
+  trophy: Trophy,
+  shield: ShieldCheck,
+  sprout: Sprout,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const Component = icons[name];
+---
+
+<Component aria-hidden="true" class:list={['size-7', className]} stroke-width={1.75} />

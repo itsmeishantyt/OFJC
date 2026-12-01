@@ -1,0 +1,33 @@
+# Fees in INR. The client confirmed the 2021-22 structure still applies.
+- id: college
+  order: 1
+  title: College fees
+  session: '2021-22 structure, current'
+  lines:
+    - { label: Admission fee, amount: 6000 }
+    - { label: Tuition fee (₹800 × 12 months), amount: 9600 }
+    - { label: Development fee, amount: 900 }
+    - { label: Library fee, amount: 300 }
+    - { label: Internal examination fee, amount: 300 }
+    - { label: Festival fee, amount: 500 }
+    - { label: Electricity fee, amount: 400 }
+  total: 18000
+  instalments:
+    - { label: '1st instalment, at admission', amount: 7600 }
+    - { label: '2nd instalment, in November', amount: 5400 }
+    - { label: '3rd instalment, in January', amount: 5000 }
+  notes:
+    - 'Uniform items (T-shirt, tie, belt, badge, ID card, etc.): ₹970, paid separately.'
+    - Online payments carry a 2% surcharge on each instalment. Offline payments carry none.
+    - AHSEC registration and H.S. examination fees are not included.
+- id: hostel
+  order: 2
+  title: Hostel fees
+  session: '2021-22 structure, current'
+  lines:
+    - { label: Admission fee (one-time), amount: 1500 }
+    - { label: Security deposit (refundable), amount: 5000 }
+    - { label: Seat rent (per month), amount: 2000 }
+    - { label: Mess dues (per month), amount: 3000 }
+  notes:
+    - Monthly dues total ₹5,000 (seat rent + mess).

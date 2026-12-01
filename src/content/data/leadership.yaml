@@ -1,0 +1,52 @@
+# group: principal | office | governing-body
+- id: meena-devi
+  name: Meena Devi
+  role: Principal cum Managing Directress
+  group: principal
+  credentials: [M.A. (Philosophy), Gauhati University]
+  photo: ../../assets/people/leadership/meena-devi-portrait.jpg
+  order: 1
+- id: pranab-kr-sharma
+  name: Pranab Kr. Sharma
+  role: Office Head
+  group: office
+  credentials: [Ex-Army Personnel]
+  photo: ../../assets/people/leadership/pranab-kr-sharma.jpg
+  order: 2
+- id: kishor-singh-rajput
+  name: Dr. Kishor Singh Rajput
+  role: Chief Mentor
+  group: governing-body
+  credentials:
+    - M.A., M.Sc., M.P.S., Ph.D.
+    - Associate Professor (Economics), St. Anthony's College, Shillong
+  photo: ../../assets/people/leadership/kishor-singh-rajput.jpg
+  order: 3
+- id: prabhat-ch-gogoi
+  name: Prabhat Ch. Gogoi
+  role: Chairman, Governing Body
+  group: governing-body
+  credentials: [Former Principal, Biswanath College & B.Ed. College]
+  photo: ../../assets/people/leadership/prabhat-ch-gogoi.jpg
+  order: 4
+- id: haridev-mahanta
+  name: Haridev Mahanta
+  role: Member, Governing Body
+  group: governing-body
+  credentials: [Former Vice Principal, Biswanath College]
+  photo: ../../assets/people/leadership/haridev-mahanta.jpg
+  order: 5
+- id: bhupen-dadhara
+  name: Bhupen Dadhara
+  role: Member, Governing Body
+  group: governing-body
+  credentials: [Former Principal, Biswanath Commerce College]
+  photo: ../../assets/people/leadership/bhupen-dadhara.jpg
+  order: 6
+- id: tarun-baruah
+  name: Tarun Baruah
+  role: Member, Governing Body
+  group: governing-body
+  credentials: [Notary & Advocate, Biswanath Court]
+  photo: ../../assets/people/leadership/tarun-baruah.jpg
+  order: 7

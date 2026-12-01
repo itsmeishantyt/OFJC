@@ -1,0 +1,20 @@
+# Scholarship schemes (for girls). Eligibility text lives in src/content/pages/scholarships.md.
+- id: free-bpl
+  order: 1
+  title: Free college cum hostel scholarship
+  category: BPL
+  seats: 1 each in Arts and Commerce
+  duration: 2 years
+- id: free-non-bpl
+  order: 2
+  title: Free college cum hostel scholarship
+  category: Non-BPL
+  seats: 2 in Commerce
+  duration: 2 years
+- id: brilliance
+  order: 3
+  title: Award of Brilliance
+  category: BPL
+  seats: 4 across all streams
+  duration: 2 years
+  note: For BPL students who score 60% or more.

@@ -1,0 +1,32 @@
+---
+/** Navy title band for inner pages: breadcrumbs, h1 and an optional lede. */
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import type { NavItem } from '@/lib/site';
+
+interface Props {
+  title: string;
+  lede?: string;
+  eyebrow?: string;
+  breadcrumbs: NavItem[];
+}
+
+const { title, lede, eyebrow, breadcrumbs } = Astro.props;
+---
+
+<section class="texture-stripes border-b-4 border-red-600 bg-navy-950 pt-10 pb-16 lg:pb-20">
+  <div class="container-site">
+    <Breadcrumbs items={breadcrumbs} />
+    {eyebrow && <Eyebrow tone="yellow" dot class="mt-12">{eyebrow}</Eyebrow>}
+    <h1
+      class:list={[
+        'max-w-4xl font-display text-display-lg font-black text-pretty text-white',
+        eyebrow ? 'mt-4' : 'mt-12',
+      ]}
+    >
+      {title}
+    </h1>
+    {lede && <p class="mt-6 max-w-2xl text-body-lg text-on-dark-muted">{lede}</p>}
+    <slot />
+  </div>
+</section>

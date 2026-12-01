@@ -1,0 +1,56 @@
+---
+/** Typographic wrapper for Markdown bodies from the `pages`, `programs` and `news` collections. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['prose', className]}>
+  <slot />
+</div>
+
+<style>
+  @reference '../../styles/global.css';
+
+  .prose {
+    @apply max-w-3xl text-body text-muted;
+  }
+  .prose :global(> * + *) {
+    @apply mt-5;
+  }
+  .prose :global(h2) {
+    @apply mt-14 font-display text-title-lg font-bold text-navy-950;
+  }
+  .prose :global(h2:first-child) {
+    @apply mt-0;
+  }
+  .prose :global(h3) {
+    @apply mt-10 font-display text-title-sm font-bold text-navy-950;
+  }
+  .prose :global(strong) {
+    @apply font-semibold text-navy-950;
+  }
+  .prose :global(a) {
+    @apply font-semibold text-navy-950 underline decoration-yellow-400 decoration-2 underline-offset-4 hover:decoration-navy-950;
+  }
+  .prose :global(ul) {
+    @apply list-disc space-y-2 pl-6 marker:text-red-600;
+  }
+  .prose :global(ol) {
+    @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-navy-950;
+  }
+  .prose :global(blockquote) {
+    @apply border-l-4 border-yellow-400 pl-5 font-display text-title-sm font-bold text-navy-950;
+  }
+  .prose :global(table) {
+    @apply w-full border-collapse text-body-sm;
+  }
+  .prose :global(td),
+  .prose :global(th) {
+    @apply border-b border-line py-3 pr-4 text-left align-top;
+  }
+  .prose :global(td:first-child) {
+    @apply font-semibold text-navy-950;
+  }
+</style>
